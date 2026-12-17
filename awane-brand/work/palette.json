@@ -1,0 +1,114 @@
+{
+  "palette": [
+    {
+      "name": "Primary",
+      "hex": "#A65A3F",
+      "rgb": [
+        166,
+        90,
+        63
+      ],
+      "cmyk": [
+        0,
+        46,
+        62,
+        35
+      ],
+      "use": "The leading colour. If a design does not read as this colour from across the street, it is not finished.",
+      "percent": 55
+    },
+    {
+      "name": "White",
+      "hex": "#FFFFFF",
+      "rgb": [
+        255,
+        255,
+        255
+      ],
+      "cmyk": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "use": "Space and calm. Lets the primary breathe.",
+      "percent": 27
+    },
+    {
+      "name": "Deep",
+      "hex": "#733C29",
+      "rgb": [
+        115,
+        60,
+        41
+      ],
+      "cmyk": [
+        0,
+        48,
+        64,
+        55
+      ],
+      "use": "Stripes, secondary panels, pattern tiles.",
+      "percent": 8
+    },
+    {
+      "name": "Navy",
+      "hex": "#361B12",
+      "rgb": [
+        54,
+        27,
+        18
+      ],
+      "cmyk": [
+        0,
+        50,
+        67,
+        79
+      ],
+      "use": "Small text on white, night scenes, prices and times.",
+      "percent": 6
+    },
+    {
+      "name": "Pale",
+      "hex": "#F7EEEB",
+      "rgb": [
+        247,
+        238,
+        235
+      ],
+      "cmyk": [
+        0,
+        4,
+        5,
+        3
+      ],
+      "use": "Soft backgrounds, panels and pattern tiles.",
+      "percent": 0
+    },
+    {
+      "name": "Accent",
+      "hex": "#C49A4A",
+      "rgb": [
+        196,
+        154,
+        74
+      ],
+      "cmyk": [
+        0,
+        21,
+        62,
+        23
+      ],
+      "use": "Special pieces only: foil-look souvenirs, highlights, milestone numbers.",
+      "percent": 4
+    }
+  ],
+  "white_on_primary_contrast": 5.05,
+  "symbol_ratio": 1.0,
+  "logo_ratio": 0.407,
+  "has_wordmark": false,
+  "logo_size": [
+    2918,
+    1188
+  ]
+}

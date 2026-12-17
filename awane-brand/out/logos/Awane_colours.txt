@@ -1,0 +1,8 @@
+Primary  #A65A3F  RGB 166 90 63  CMYK 0 46 62 35  (55%)  The leading colour. If a design does not read as this colour from across the street, it is not finished.
+White    #FFFFFF  RGB 255 255 255  CMYK 0 0 0 0  (27%)  Space and calm. Lets the primary breathe.
+Deep     #733C29  RGB 115 60 41  CMYK 0 48 64 55  (8%)  Stripes, secondary panels, pattern tiles.
+Navy     #2B1E18  RGB 43 30 24  CMYK 0 50 67 79  (6%)  Small text on white, night scenes, prices and times.
+Pale     #F3EEE7  RGB 243 238 231  CMYK 0 4 5 3  (0%)  Soft backgrounds, panels and pattern tiles.
+Accent   #C49A4A  RGB 196 154 74  CMYK 0 21 62 23  (4%)  Special pieces only: foil-look souvenirs, highlights, milestone numbers.
+
+CMYK values are calculated starting points. Approve a printed proof before a large run.
