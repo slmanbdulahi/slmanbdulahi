@@ -3,6 +3,10 @@
     "lupa": {
       "type": "http",
       "url": "https://mcp.lupa.art/mcp"
+    },
+    "higgsfield": {
+      "type": "http",
+      "url": "https://mcp.higgsfield.ai/mcp"
     }
   }
 }
