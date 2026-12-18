@@ -59,9 +59,29 @@ def menu():
     save(im, f"{OUT}/menu.jpg")
 
 
+def receipt():
+    # local FLUX scene; the thumb overlaps the paper: print everywhere on the sheet except the skin
+    import numpy as np, cv2
+    im = load(f"{RAW}/receipt.png")
+    quad = [(229, 227), (526, 251), (483, 798), (199, 767)]
+    sheet = np.zeros(im.shape[:2], np.uint8); cv2.fillPoly(sheet, [np.int32(quad)], 1)
+    rg = im[..., 0] - im[..., 1]                # skin: R far above G (60+); sunlit paper stays under 20
+    skin = cv2.morphologyEx((rg > 35).astype(np.uint8), cv2.MORPH_CLOSE, np.ones((7, 7), np.uint8))
+    skin = cv2.GaussianBlur(cv2.dilate(skin, np.ones((3, 3), np.uint8)).astype(np.float32), (5, 5), 0)
+    a = (sheet * (1 - skin))[..., None]         # soft edge where the thumb meets the paper
+    out = print_flat(im, quad, art("receipt"), shade=1.0, texture=0.25, opacity=0.98, fit="stretch")
+    save(out * a + im * (1 - a), f"{OUT}/receipt.jpg")
+
+
+def shopfront():
+    im = load(f"{RAW}/shopfront.png")
+    im = print_flat(im, [(290, 35), (635, 41), (642, 188), (289, 185)], art("fascia_box"), shade=1.0, texture=0.3, opacity=0.98, fit="stretch")
+    save(im, f"{OUT}/shopfront.jpg")
+
+
 if __name__ == "__main__":
     only = set(sys.argv[1:])
-    for f in (apron, tshirt, book, cup, pen, menu):
+    for f in (apron, tshirt, book, cup, pen, menu, receipt, shopfront):
         if only and f.__name__ not in only:
             continue
         f(); print("composed", f.__name__)

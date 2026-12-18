@@ -2,14 +2,14 @@
   "1": {
     "class_type": "UnetLoaderGGUF",
     "inputs": {
-      "unet_name": "flux1-schnell-Q4_0.gguf"
+      "unet_name": "flux1-schnell-Q4_K_S.gguf"
     }
   },
   "2": {
     "class_type": "DualCLIPLoaderGGUF",
     "inputs": {
-      "clip_name1": "clip_l-Q8_0.gguf",
-      "clip_name2": "t5xxl-Q4_0.gguf",
+      "clip_name1": "clip_l.safetensors",
+      "clip_name2": "t5-v1_1-xxl-encoder-Q4_K_M.gguf",
       "type": "flux"
     }
   },

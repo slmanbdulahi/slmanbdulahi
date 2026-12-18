@@ -194,10 +194,17 @@ function Hf-Get($repo, $file, $destDir) {
 if (-not $SkipModels) {
     Step "Downloading FLUX.1-schnell (about 9 GB)"
     $fx = "second-state/FLUX.1-schnell-GGUF"
-    Hf-Get $fx "flux1-schnell-Q4_0.gguf" $Dir.unet
-    Hf-Get $fx "clip_l-Q8_0.gguf" $Dir.te
-    Hf-Get $fx "t5xxl-Q4_0.gguf" $Dir.te
     Hf-Get $fx "ae.safetensors" $Dir.vae
+    if ($UseGpu) {
+        # ComfyUI-GGUF needs city96's GGUF flavour; the second-state files are for stable-diffusion.cpp
+        Hf-Get "city96/FLUX.1-schnell-gguf" "flux1-schnell-Q4_K_S.gguf" $Dir.unet
+        Hf-Get "city96/t5-v1_1-xxl-encoder-gguf" "t5-v1_1-xxl-encoder-Q4_K_M.gguf" $Dir.te
+        Hf-Get $fx "clip_l.safetensors" $Dir.te
+    } else {
+        Hf-Get $fx "flux1-schnell-Q4_0.gguf" $Dir.unet
+        Hf-Get $fx "clip_l-Q8_0.gguf" $Dir.te
+        Hf-Get $fx "t5xxl-Q4_0.gguf" $Dir.te
+    }
     if ($QwenImage) {
         Step "Downloading Qwen-Image (about 21 GB)"
         Hf-Get "city96/Qwen-Image-gguf" "qwen-image-Q4_0.gguf" $Dir.unet

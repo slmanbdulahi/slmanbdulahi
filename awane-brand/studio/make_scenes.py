@@ -63,10 +63,14 @@ VIDEOS = {  # Wan 2.2 TI2V-5B clips: name: (width, height, frames, seed, prompt)
 NEG_WAN = "text, letters, logo, watermark, blurry, distorted, low quality, static, jpeg artifacts"
 
 F = {  # model file names, as awane-studio.ps1 places them
-    "flux_unet": "flux1-schnell-Q4_0.gguf", "clip_l": "clip_l-Q8_0.gguf", "t5": "t5xxl-Q4_0.gguf", "ae": "ae.safetensors",
+    # ComfyUI-GGUF files (city96). stable-diffusion.cpp uses its own GGUF flavour: SDCPP below.
+    "flux_unet": "flux1-schnell-Q4_K_S.gguf", "clip_l": "clip_l.safetensors", "t5": "t5-v1_1-xxl-encoder-Q4_K_M.gguf", "ae": "ae.safetensors",
     "qwen_unet": "qwen-image-Q4_0.gguf", "qwen_te": "qwen_2.5_vl_7b_fp8_scaled.safetensors", "qwen_vae": "qwen_image_vae.safetensors",
     "wan_unet": "wan2.2_ti2v_5B_fp16.safetensors", "wan_te": "umt5_xxl_fp8_e4m3fn_scaled.safetensors", "wan_vae": "wan2.2_vae.safetensors",
 }
+
+
+SDCPP = {"flux_unet": "flux1-schnell-Q4_0.gguf", "clip_l": "clip_l-Q8_0.gguf", "t5": "t5xxl-Q4_0.gguf", "ae": "ae.safetensors"}
 
 
 # ---------- ComfyUI workflows (API format) ----------
@@ -163,8 +167,8 @@ def comfy_ready(url):
 
 # ---------- stable-diffusion.cpp (CPU) ----------
 def sdcpp_run(sd, models, prompt, w, h, seed, out_path, threads):
-    cmd = [sd, "--diffusion-model", os.path.join(models, F["flux_unet"]), "--vae", os.path.join(models, F["ae"]),
-           "--clip_l", os.path.join(models, F["clip_l"]), "--t5xxl", os.path.join(models, F["t5"]),
+    cmd = [sd, "--diffusion-model", os.path.join(models, SDCPP["flux_unet"]), "--vae", os.path.join(models, SDCPP["ae"]),
+           "--clip_l", os.path.join(models, SDCPP["clip_l"]), "--t5xxl", os.path.join(models, SDCPP["t5"]),
            "--cfg-scale", "1.0", "--sampling-method", "euler", "--steps", "4", "-W", str(w), "-H", str(h),
            "--seed", str(seed), "-p", prompt, "-o", out_path]
     if threads:

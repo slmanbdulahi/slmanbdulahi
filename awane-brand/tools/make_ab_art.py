@@ -184,6 +184,15 @@ ART["fascia"] = ((3000, 600), f"""
  <div class="num" style="font-size:200px;color:{GOLD}">05:12</div>
 </div>""")
 
+# 9b. shopfront sign box sized for the photographed sign (348 x 153 surface)
+ART["fascia_box"] = ((1400, 615), f"""
+<div style="width:1400px;height:615px;background:{ESP};color:{CREAM};display:flex;align-items:center;justify-content:center;gap:90px">
+ {sym(330)}
+ <div style="display:flex;flex-direction:column;align-items:center">
+  <div class="k" dir="rtl" style="font-size:230px;line-height:1.05">أوان</div>
+  <div class="cap" style="font-size:58px;letter-spacing:.5em;margin-top:30px;padding-left:.5em">awane</div></div>
+</div>""")
+
 # 6b. book cover sized for the photographed book (415 x 493 surface)
 ART["book_cover_photo"] = ((1400, 1663), ART["book_cover"][1].replace("height:1900px", "height:1663px").replace("margin-top:90px", "margin-top:30px").replace("font-size:330px;line-height:1.1", "font-size:230px;line-height:1.1").replace("font-size:120px;font-weight:600", "font-size:96px;font-weight:600"))
 
