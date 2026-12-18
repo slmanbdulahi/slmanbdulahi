@@ -60,12 +60,15 @@ VIDEOS = {  # Wan 2.2 TI2V-5B clips: name: (width, height, frames, seed, prompt)
     "pan": (1280, 704, 121, 8, "slow lateral camera pan across a calm coffee house interior at sunset, warm plaster walls, "
             "terracotta velvet bench, light beams moving across terrazzo tables, photorealistic, cinematic, no text"),
 }
+NEG_FAST = ("text, letters, words, logo, watermark, signature, (octane render, render, drawing, anime, cartoon:1.3), "
+            "(worst quality, low quality, blurry:1.2), deformed hands, extra fingers, distorted, oversaturated")
 NEG_WAN = "text, letters, logo, watermark, blurry, distorted, low quality, static, jpeg artifacts"
 
 F = {  # model file names, as awane-studio.ps1 places them
     # ComfyUI-GGUF files (city96). stable-diffusion.cpp uses its own GGUF flavour: SDCPP below.
     "flux_unet": "flux1-schnell-Q4_K_S.gguf", "clip_l": "clip_l.safetensors", "t5": "t5-v1_1-xxl-encoder-Q4_K_M.gguf", "ae": "ae.safetensors",
     "qwen_unet": "qwen-image-Q4_0.gguf", "qwen_te": "qwen_2.5_vl_7b_fp8_scaled.safetensors", "qwen_vae": "qwen_image_vae.safetensors",
+    "fast_ckpt": "RealVisXL_V5.0_Lightning_fp16.safetensors",
     "wan_unet": "wan2.2_ti2v_5B_fp16.safetensors", "wan_te": "umt5_xxl_fp8_e4m3fn_scaled.safetensors", "wan_vae": "wan2.2_vae.safetensors",
 }
 
@@ -88,6 +91,84 @@ def wf_flux(prompt, w, h, seed, prefix):
         "8": {"class_type": "VAEDecode", "inputs": {"samples": ["7", 0], "vae": ["3", 0]}},
         "9": {"class_type": "SaveImage", "inputs": {"images": ["8", 0], "filename_prefix": prefix}},
     }
+
+
+def wf_fast(prompt, w, h, seed, prefix, batch=1):
+    """RealVisXL V5 Lightning: 5 steps, CFG 1.5, DPM++ SDE Karras - a few seconds per image on a 6 GB GPU."""
+    return {
+        "1": {"class_type": "CheckpointLoaderSimple", "inputs": {"ckpt_name": F["fast_ckpt"]}},
+        "2": {"class_type": "CLIPTextEncode", "inputs": {"text": prompt, "clip": ["1", 1]}},
+        "3": {"class_type": "CLIPTextEncode", "inputs": {"text": NEG_FAST, "clip": ["1", 1]}},
+        "4": {"class_type": "EmptyLatentImage", "inputs": {"width": w, "height": h, "batch_size": batch}},
+        "5": {"class_type": "KSampler", "inputs": {"model": ["1", 0], "seed": seed, "steps": 5, "cfg": 1.5,
+                                                    "sampler_name": "dpmpp_sde", "scheduler": "karras", "positive": ["2", 0],
+                                                    "negative": ["3", 0], "latent_image": ["4", 0], "denoise": 1.0}},
+        "6": {"class_type": "VAEDecode", "inputs": {"samples": ["5", 0], "vae": ["1", 2]}},
+        "7": {"class_type": "SaveImage", "inputs": {"images": ["6", 0], "filename_prefix": prefix}},
+    }
+
+
+def load_prompts(path):
+    """name | WxH | prompt  (lines starting with # are comments)."""
+    out = {}
+    for line in open(path, encoding="utf-8"):
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        name, size, prompt = [x.strip() for x in line.split("|", 2)]
+        w, h = (int(v) for v in size.lower().split("x"))
+        out[name] = (w, h, prompt)
+    return out
+
+
+def comfy_submit(url, wf):
+    req = urllib.request.Request(f"{url}/prompt", data=json.dumps({"prompt": wf, "client_id": "awane"}).encode(),
+                                 headers={"Content-Type": "application/json"})
+    try:
+        return json.load(urllib.request.urlopen(req, timeout=60))["prompt_id"]
+    except urllib.error.HTTPError as e:
+        sys.exit(f"ComfyUI rejected the workflow:\n{e.read().decode(errors='replace')[:1500]}")
+
+
+def comfy_collect(url, pid, out_dir, name):
+    """Wait for one queued prompt and save every image it produced. Returns the saved paths."""
+    while True:
+        hist = json.load(urllib.request.urlopen(f"{url}/history/{pid}", timeout=60))
+        if pid in hist:
+            st = hist[pid].get("status", {})
+            if st.get("status_str") == "error":
+                sys.exit(f"ComfyUI error: {json.dumps(st.get('messages', []))[:1500]}")
+            files = [f for node in hist[pid].get("outputs", {}).values() for f in node.get("images", [])]
+            if files:
+                paths = []
+                for i, f in enumerate(files):
+                    q = urllib.parse.urlencode({"filename": f["filename"], "subfolder": f.get("subfolder", ""),
+                                                "type": f.get("type", "output")})
+                    path = os.path.join(out_dir, f"{name}.png" if len(files) == 1 else f"{name}_{i + 1}.png")
+                    with urllib.request.urlopen(f"{url}/view?{q}", timeout=600) as r, open(path, "wb") as o:
+                        shutil.copyfileobj(r, o)
+                    paths.append(path)
+                return paths
+        time.sleep(0.5)
+
+
+def run_fast(a):
+    """Queue every prompt at once so the GPU never waits, then collect. Prints images per minute."""
+    table = load_prompts(a.prompts)
+    names = [n.strip() for n in a.only.split(",")] if a.only else list(table)
+    os.makedirs(a.out, exist_ok=True)
+    t0 = time.time(); jobs = []
+    for n in names:
+        w, h, p = table[n]
+        seed = a.seed if a.seed is not None else random.randint(1, 2**31)
+        jobs.append((n, comfy_submit(a.url, wf_fast(p, w, h, seed, f"awane/{n}", a.batch))))
+    print(f"queued {len(jobs)} prompt(s) x {a.batch} image(s) each", flush=True)
+    total = 0
+    for n, pid in jobs:
+        paths = comfy_collect(a.url, pid, a.out, n); total += len(paths)
+        print(f"  [{time.time() - t0:5.1f}s] {n}: {len(paths)} image(s)", flush=True)
+    dt = time.time() - t0
+    print(f"\n{total} images in {dt:.0f}s = {total / dt * 60:.1f} images/minute  ->  {a.out}")
 
 
 def wf_qwen(prompt, w, h, seed, prefix):
@@ -182,7 +263,10 @@ def sdcpp_run(sd, models, prompt, w, h, seed, out_path, threads):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--backend", choices=["comfy", "sdcpp"], default="comfy")
-    ap.add_argument("--model", choices=["flux", "qwen", "wan"], default="flux")
+    ap.add_argument("--model", choices=["fast", "flux", "qwen", "wan"], default="flux",
+                    help="fast = RealVisXL Lightning (seconds per image); flux = best quality")
+    ap.add_argument("--prompts", default=os.path.join(HERE, "prompts_awane.txt"), help="prompt file for --model fast")
+    ap.add_argument("--batch", type=int, default=1, help="images per prompt (--model fast)")
     ap.add_argument("--only", help="comma list of scene names (default: all)")
     ap.add_argument("--out", default=OUT_DEFAULT)
     ap.add_argument("--url", default="http://127.0.0.1:8188")
@@ -206,6 +290,14 @@ def main():
                 json.dump(wf, f, indent=2, ensure_ascii=False)
         print("workflows written to", a.export_workflows)
         return
+
+    if a.model == "fast":
+        if a.backend != "comfy":
+            sys.exit("--model fast needs ComfyUI on an NVIDIA GPU.")
+        if not comfy_ready(a.url):
+            sys.exit(f"ComfyUI is not running at {a.url}. Start it with the 'Awane Studio - ComfyUI' shortcut first.")
+        a.out = a.out if a.out != OUT_DEFAULT else os.path.join(os.path.dirname(HERE), "ai", "fast")
+        return run_fast(a)
 
     table = VIDEOS if a.model == "wan" else SCENES
     if a.list:

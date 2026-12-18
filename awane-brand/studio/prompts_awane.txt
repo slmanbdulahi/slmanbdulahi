@@ -1,0 +1,15 @@
+# Awane fast prompt pack - one image per line: name | width x height | prompt
+# Style matches the Awane interior: deep green fluted lacquer, terracotta velvet, terrazzo, brushed brass,
+# cream microcement, warm 2700K light. Printable surfaces stay BLANK - the real logo is placed afterwards.
+# Formula: subject + surface left blank + setting/materials + light + camera/lens + photo quality.
+
+cup_counter | 896x1152 | professional product photo of a plain matte cream takeaway paper coffee cup with a blank cardboard sleeve, standing on a terrazzo countertop in front of a deep green fluted counter with brushed brass trim, warm 2700K pendant light, soft shadows, 85mm lens, shallow depth of field, photorealistic, commercial photography
+latte_table | 1152x896 | overhead close-up of a ceramic cup of flat white with latte art on a round terrazzo cafe table, a small bud vase with olive sprig, terracotta velvet chair edge in frame, warm evening light, 50mm lens, photorealistic food photography, rich detail
+apron_barista | 896x1152 | barista wearing a plain deep green canvas apron with brass buckles, chest of the apron completely blank, standing behind an espresso machine at a green fluted coffee bar, warm pendant lights, cream microcement wall, 50mm lens, photorealistic editorial portrait, face turned away
+tshirt_hanger | 896x1152 | product photo of a plain terracotta heavyweight cotton t-shirt on a wooden hanger against a cream microcement wall, chest completely blank, warm side light, realistic fabric folds, 50mm lens, photorealistic, clean minimal styling
+coffee_bag | 896x1152 | product photo of a matte kraft coffee bag with a plain blank deep green front label, standing on a terrazzo shelf next to brass scoop and glass jars of coffee beans, warm backlit oak shelving, 85mm lens, photorealistic packaging photography
+pastry_box | 1152x896 | product photo of a plain cream cardboard pastry box with blank lid, half open showing croissants, on a terrazzo counter beside a brass and glass pastry display, warm light, 50mm lens, photorealistic, appetizing
+menu_wall | 896x1152 | a plain blank oak wood menu board mounted on a cream microcement wall above a coffee bar, small floating oak shelves with plants, warm LED strip glow, brass pendant lights, 35mm lens, photorealistic interior photography
+shop_facade | 1152x896 | exterior of a small modern coffee shop at dusk, cream plaster facade, deep green steel framed glass doors and windows, a plain blank dark green sign band above the door, terracotta potted plants, warm glow from inside, 35mm lens, photorealistic architectural photography
+booth_nook | 1152x896 | cozy curved terracotta velvet channel-tufted booth on a raised oak platform with LED underglow, round terrazzo table, a plain blank curved cream plaster feature wall behind with soft cove lighting, 24mm lens, photorealistic interior design photography
+takeaway_hand | 896x1152 | a hand holding a plain cream paper coffee cup with blank deep green sleeve, outside on a sunny street with palm trees softly blurred, golden hour, 85mm lens, shallow depth of field, photorealistic lifestyle photography
