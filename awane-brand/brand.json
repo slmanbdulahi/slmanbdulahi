@@ -1,0 +1,169 @@
+{
+ "name": "Awane",
+ "name_alt": "أوان",
+ "name_alt_dir": "rtl",
+ "name_alt_font": "Amiri",
+ "industry": "hospitality",
+ "motif": "dot",
+ "founded": 2027,
+ "city": "Nairobi · Kenya",
+ "website": "awane.coffee",
+ "email": "hello@awane.coffee",
+ "phone": "+254 700 000 000",
+ "address": "Awane Coffee, Nairobi, Kenya",
+ "sample_person": {
+  "name": "Name Surname",
+  "title": "Head Barista"
+ },
+ "fonts": {
+  "heading": "Cormorant Garamond",
+  "body": "DM Sans"
+ },
+ "colours": {
+  "primary": "#A65A3F",
+  "deep": "#733C29",
+  "navy": "#2B1E18",
+  "pale": "#F3EEE7",
+  "accent": "#C49A4A"
+ },
+ "colour_names": {
+  "primary": "Terracotta",
+  "white": "White",
+  "deep": "Clay",
+  "navy": "Espresso",
+  "pale": "Plaster cream",
+  "accent": "Hour gold"
+ },
+ "min_sizes": {
+  "logo_mm": 30,
+  "logo_px": 140,
+  "symbol_mm": 8,
+  "symbol_px": 24
+ },
+ "brand_line": [
+  "Every cup.",
+  "Every hour.",
+  "Its own time."
+ ],
+ "brand_line_rule": "Always three short sentences, always in this order.",
+ "mission": "The right cup at the right moment.",
+ "story": {
+  "title": "The time has come.",
+  "text": "Awane means the right moment in Arabic. آن الأوان: the time has come. We are a coffee house in Nairobi, roasting Kenyan beans and serving each cup when it is ready, not before."
+ },
+ "voice": {
+  "title": "Speak like a calm host",
+  "summary": "Warm, unhurried and exact. Tell guests what it is, how long it takes, and when it is ready.",
+  "pairs": [
+   [
+    "Your pour-over is ready in four minutes.",
+    "Kindly await the preparation of your beverage."
+   ],
+   [
+    "Kenyan beans, roasted on Tuesday.",
+    "Ethically sourced premium artisanal coffee."
+   ],
+   [
+    "Sorry. The Fajr blend sold out today.",
+    "Due to high demand, stock is unavailable."
+   ]
+  ],
+  "note": "Main line: \"The time has come.\" Use Arabic and English together on signs, cups and launch posts. Use Swahili for street posters and staff greetings: Karibu."
+ },
+ "logo_meaning": "A coffee bean inside the sun. The crease runs like a clock hand, and the gold dot marks the hour. Draw nothing new. Use the master files.",
+ "logo_parts": [
+  {
+   "t": "The disc",
+   "d": "Terracotta sun. Always a full circle."
+  },
+  {
+   "t": "The bean",
+   "d": "Tilted 32°. Its crease is the hand."
+  },
+  {
+   "t": "The hour",
+   "d": "One gold dot at one o'clock. Gold is used nowhere else."
+  }
+ ],
+ "clear_space_rule": "Keep a space the height of the bean clear on every side. No text, photo edge or other logo may enter it.",
+ "type_sample": {
+  "headline": "Coffee at its hour",
+  "sub": "Four blends for four times of day",
+  "body": "Fajr for dawn, Duha for mid-morning, Asr for the afternoon and Maghrib for sunset. Each one is roasted in Nairobi and brewed to order.",
+  "button": "Order ahead"
+ },
+ "pattern_text": "Suns, half suns and arcs on a square grid: the day moving across the wall. Use terracotta, clay, cream and white.",
+ "photo_title": "Show the hour of the day",
+ "photo_text": "Warm side light, real shadows, Nairobi mornings and evenings. Velvet, terrazzo and plaster. Label AI scenes as illustrative.",
+ "desk_sign": "ORDER HERE",
+ "ticket": false,
+ "cta": "Order ahead",
+ "app_headline": "What time is it for you?",
+ "app_list_title": "Blends by hour",
+ "nav": [
+  "Menu",
+  "Blends",
+  "Visit",
+  "About"
+ ],
+ "search_fields": [
+  "Drink",
+  "Blend",
+  "Milk",
+  "Pick-up"
+ ],
+ "locations": [
+  {
+   "code": "ORD",
+   "name": "Ordered"
+  },
+  {
+   "code": "RDY",
+   "name": "Ready"
+  },
+  {
+   "code": "FJR",
+   "name": "Fajr · Dawn"
+  },
+  {
+   "code": "MGB",
+   "name": "Maghrib · Sunset"
+  }
+ ],
+ "social_lines": [
+  "The time has come.",
+  "Fajr blend. Brewed at dawn.",
+  "Opening soon in Nairobi."
+ ],
+ "rollup_lines": [
+  "The time has come.",
+  "Every cup. Every hour.",
+  "Kenyan beans, roasted in Nairobi.",
+  "Karibu. Your cup is ready."
+ ],
+ "outdoor_line": "Coffee at its hour.",
+ "closing": "Your cup is ready.",
+ "hero_image": "photos/hero.jpg",
+ "photos": [
+  "photos/hero.jpg"
+ ],
+ "stamp_top": "AWANE COFFEE",
+ "stamp_bottom": " ",
+ "stamp_centre": "أوان",
+ "ticket_label": "Your order",
+ "code_prefix": "AW",
+ "render_order": [
+  "cups",
+  "mugs",
+  "bottles",
+  "giftbox",
+  "cards",
+  "stationery",
+  "notebook",
+  "phones",
+  "rollups",
+  "booth",
+  "billboards"
+ ],
+ "mockup_captions": {}
+}

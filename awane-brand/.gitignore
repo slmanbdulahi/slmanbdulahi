@@ -1,0 +1,3 @@
+qa/
+out/*.zip
+__pycache__/
