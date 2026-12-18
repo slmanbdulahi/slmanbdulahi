@@ -4,7 +4,9 @@ const pg=n=>`file://${B}p${n}-${String(n).padStart(n>=10?2:2,'0')}.png`;
 // crop(page,[x,y,w,h],BW,BH) -> style showing that page region covering a BWxBH box
 const crop=(n,[x,y,w,h],BW,BH)=>{const s=Math.max(BW/w,BH/h),ox=(BW-w*s)/2,oy=(BH-h*s)/2;return `width:${BW}px;height:${BH}px;background:url(${pg(n)}) no-repeat;background-size:${2000*s}px ${1125*s}px;background-position:${ox-x*s}px ${oy-y*s}px`};
 const logo=(BW)=>`<div style="${crop(1,[115,105,665,165],BW,BW*165/665)}"></div>`;
-const N=9;
+const N=11;
+const EV='/tmp/claude-0/s/518169355190/scratchpad/event/';
+const img=(f,BW,BH,pos='center')=>`width:${BW}px;height:${BH}px;background:url(file://${EV}${f}.jpg) ${pos}/cover no-repeat`;
 const band=(i,kick,head,body,bg='#4189DD',col='#fff')=>`<div style="position:absolute;left:0;right:0;bottom:0;top:${i};background:${bg};color:${col};padding:64px 72px">
  <p class="k">${kick}</p><h2 class="h">${head}</h2>${body?`<p class="b">${body}</p>`:''}</div>`;
 const num=(i,c='#fff')=>`<div class="n" style="color:${c}">${i} / ${N}</div>`;
@@ -23,11 +25,13 @@ const slides=[
 `<div style="position:absolute;left:0;top:0;display:grid;grid-template-columns:540px 540px">
  <div style="grid-column:1/3;${crop(29,[0,180,1480,620],1080,420)}"></div><div style="${crop(32,[700,60,1300,1065],540,380)}"></div><div style="${crop(38,[1080,180,800,945],540,380)}"></div></div>
  ${band('800px','06 · THE BRAND IN USE','On every ticket, shirt and screen.','Boarding passes, staff wear, the app and social posts. One look, everywhere a passenger looks.')}${num(7)}`,
-`<div style="${crop(47,[0,0,2000,780],1080,720)}"></div>${band('720px','07 · LAUNCH DAY','Ready for 13 December 2026.','Invitations, the entrance arch, the media wall and the main stage, all from the same book.','#0B2545')}${num(8)}`,
+`<div style="${img('cover',1080,700)}"></div>${band('700px','07 · LAUNCH DAY','From the brand book to the apron.','We designed the whole ceremony site in 3D first: the aircraft stand, red carpet, stage and six guest bays.','#0B2545')}${num(8)}`,
+`<div style="${img('seats',1080,760)}"></div>${band('760px','08 · THE GUESTS','Every seat faces the aircraft.','200 guest chairs under bays draped in the brand blue and white, with the 737 behind the stage.')}${num(9)}`,
+`<div style="display:grid;grid-template-columns:1fr;"><div style="${img('gift',1080,380)}"></div><div style="${img('vip',1080,380)}"></div></div>${band('760px','09 · THE VIPS','The brand on every seat.','30 lounge chairs with a Somali Airlines stole and cap waiting for each guest of honour.','#0B2545')}${num(10)}`,
 `<div style="position:absolute;inset:0;background:#4189DD"></div><div style="position:absolute;right:0;bottom:0;${crop(59,[1050,250,950,875],600,560)}"></div>
- <div style="position:absolute;left:72px;top:120px;right:72px;color:#fff"><p class="k">59 PAGES · ONE BRAND</p><h2 class="h" style="font-size:96px">Our skies.<br>Our pride.<br>Our future.</h2>
- <p class="b" style="margin-top:36px;max-width:520px">Logo, colour, type, aircraft, stationery, uniforms, digital, signs and the inauguration.</p></div>
- <p style="position:absolute;left:72px;top:820px;color:#fff;font:700 32px M">Brand identity by<br>Mamus Events</p>${num(9)}`
+ <div style="position:absolute;left:72px;top:120px;right:72px;color:#fff"><p class="k">ONE BRAND · ONE DAY</p><h2 class="h" style="font-size:96px">Our skies.<br>Our pride.<br>Our future.</h2>
+ <p class="b" style="margin-top:36px;max-width:520px">A 59-page brand book and a national ceremony, from one team.</p></div>
+ <p style="position:absolute;left:72px;top:820px;color:#fff;font:700 32px M">Branding and event by<br>Maamuus Event Management</p>${num(11)}`
 ];
 const html=`<html><head><style>@font-face{font-family:M;src:url(file://${F}m.woff2);font-weight:100 900}@font-face{font-family:R;src:url(file://${F}r.woff2);font-weight:300 900}
 *{margin:0;box-sizing:border-box}body{background:#777}.s{width:1080px;height:1350px;position:relative;overflow:hidden;background:#fff;font-family:R}
