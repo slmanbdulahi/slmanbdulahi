@@ -26,7 +26,7 @@ const slides=[
  <div style="grid-column:1/3;${crop(29,[0,180,1480,620],1080,420)}"></div><div style="${crop(32,[700,60,1300,1065],540,380)}"></div><div style="${crop(38,[1080,180,800,945],540,380)}"></div></div>
  ${band('800px','06 · THE BRAND IN USE','On every ticket, shirt and screen.','Boarding passes, staff wear, the app and social posts. One look, everywhere a passenger looks.')}${num(7)}`,
 `<div style="${img('cover',1080,700)}"></div>${band('700px','07 · LAUNCH DAY','From the brand book to the apron.','We designed the whole ceremony site in 3D first: the aircraft stand, red carpet, stage and six guest bays.','#0B2545')}${num(8)}`,
-`<div style="${img('seats',1080,760)}"></div>${band('760px','08 · THE GUESTS','Every seat faces the aircraft.','200 guest chairs under bays draped in the brand blue and white, with the 737 behind the stage.')}${num(9)}`,
+`<div style="${img('seats',1080,760)}"></div>${band('760px','08 · THE GUESTS','Every seat faces the aircraft.','200 guest chairs under bays draped in the brand blue and white, with the aircraft behind the stage.')}${num(9)}`,
 `<div style="display:grid;grid-template-columns:1fr;"><div style="${img('gift',1080,380)}"></div><div style="${img('vip',1080,380)}"></div></div>${band('760px','09 · THE VIPS','The brand on every seat.','30 lounge chairs with a Somali Airlines stole and cap waiting for each guest of honour.','#0B2545')}${num(10)}`,
 `<div style="position:absolute;inset:0;background:#4189DD"></div><div style="position:absolute;right:0;bottom:0;${crop(59,[1050,250,950,875],600,560)}"></div>
  <div style="position:absolute;left:72px;top:120px;right:72px;color:#fff"><p class="k">ONE BRAND · ONE DAY</p><h2 class="h" style="font-size:96px">Our skies.<br>Our pride.<br>Our future.</h2>
