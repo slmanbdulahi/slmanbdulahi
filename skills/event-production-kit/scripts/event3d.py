@@ -111,7 +111,7 @@ def round_table(loc, cloth=None, runner=None, r=0.9, chairs=None, n=8):
 
 
 def octanorm(loc, back, side, fascia, counter=None, side_left=True, carpet="#5B5E66", w=2.95, d=1.95, h=2.40, rz=0, chairs=None):
-    """Shell-scheme booth to the Maamuus 3x2 spec: 3 x 95 cm back, 2 x 95 cm side, 240 cm panels, 295 x 20 cm fascia."""
+    """Standard 3x2 shell-scheme booth: 3 x 95 cm back, 2 x 95 cm side, 240 cm panels, 295 x 20 cm fascia."""
     root = empty("booth", loc, (0, 0, rz))
     bm = bmesh.new(); pr = 0.022
     xs = [-w / 2 + i * w / 3 for i in range(4)]; ys = [d / 2 - i * d / 2 for i in range(3)]

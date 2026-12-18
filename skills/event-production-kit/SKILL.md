@@ -28,7 +28,7 @@ Read `references/research.md` (section A). Write `work/brand_dna.md`:
 Read `references/research.md` (section B) for the exact commands. Collect 20–40 references into `work/refs/` with
 `scripts/ref_grab.py`:
 - **Behance** (works through the Apify web-fetch tool; the image CDN downloads directly).
-- **Pinterest** (web search `site:pinterest.com <query>` for pin URLs; the pin page gives the image).
+- **Pinterest** (public boards found with Apify rag-web-browser search "pinterest <query> board"; search and single pins need a login).
 - **Dribbble**, award sites, and real built stands and stages in this brand's industry and region.
 Search by the brand's industry, mood and materials, not only "booth design". Then `scripts/moodboard.py refs/ moodboard.jpg`
 and look at it. References are for learning (composition, materials, lighting, rhythm). Never trace one, never put a

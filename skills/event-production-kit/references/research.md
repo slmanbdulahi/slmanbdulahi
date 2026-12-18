@@ -28,10 +28,15 @@ minimal", "telecom stage LED gradient", "Ramadan event decor modern", "pagoda te
 2. Project page: same tool with `"formats":["html"],"wait":3000`. The result is large and gets saved to a file;
    pass that file to `ref_grab.py --behance-json <file>` (images come from `mir-s3-cdn-cf.behance.net`, which downloads directly).
 
-### Pinterest (search needs login; pins do not)
-1. `WebSearch` with `site:pinterest.com <query>` (or Apify `apify--rag-web-browser` search) to collect pin URLs.
-2. `ref_grab.py --pins <url> ...` reads each pin's `og:image`.
-If the user has boards, ask for the board link: board pages list pins the same way.
+### Pinterest (public boards work; search and single pins need a login)
+Tested: `pinterest.com/search/...` shows a login wall, and a pin URL often redirects to the homepage. Public
+**board** pages render with their pins.
+1. Apify `apify--rag-web-browser` `/search` with `{"query":"pinterest <query> board","maxResults":3,"outputFormats":["markdown"]}`.
+   Each result is a board (`pinterest.com/<user>/<board>/`) with its pin thumbnails (`i.pinimg.com/236x/...`).
+   Save the result (big results are saved to a file automatically; else write the JSON to `work/pins_N.json`).
+2. `ref_grab.py --pinterest-json <file> --per-board 8` upgrades thumbnails to 736x (served directly) and records the board.
+3. The user's own boards: ask for the link and fetch it with `apify--web-fetch` (`"formats":["markdown"],"wait":5000`).
+Boards are noisy: read the moodboard and drop off-topic images before choosing directions.
 
 ### Dribbble, award sites, real builds
 Dribbble shots: web search `site:dribbble.com/shots <query>`, fetch the shot page, pass the image URL to `--images`.
