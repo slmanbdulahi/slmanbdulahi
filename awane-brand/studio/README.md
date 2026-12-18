@@ -47,6 +47,6 @@ The model never draws the Awane logo. AI models misspell and distort logos. The 
 
 ## Troubleshooting
 - **"winget is missing":** install **App Installer** from the Microsoft Store.
-- **GitHub sign-in window:** the repository is private, so sign in with your GitHub account.
+- **One-line install (no sign-in):** `irm https://raw.githubusercontent.com/slmanbdulahi/slmanbdulahi/claude/branding-blockers-k3bc1c/awane-brand/studio/awane-studio.ps1 -OutFile $env:TEMP\a.ps1; powershell -ExecutionPolicy Bypass -File $env:TEMP\a.ps1`
 - **ComfyUI didn't start:** run `D:\AwaneStudio\start-comfyui.cmd` to see the error.
 - **Everything is logged** in `D:\AwaneStudio\setup.log`.
