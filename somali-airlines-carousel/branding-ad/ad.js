@@ -31,7 +31,7 @@ const slides=[
 `<div style="position:absolute;inset:0;background:#4189DD"></div><div style="position:absolute;right:0;bottom:0;${crop(59,[1050,250,950,875],600,560)}"></div>
  <div style="position:absolute;left:72px;top:120px;right:72px;color:#fff"><p class="k">ONE BRAND · ONE DAY</p><h2 class="h" style="font-size:96px">Our skies.<br>Our pride.<br>Our future.</h2>
  <p class="b" style="margin-top:36px;max-width:520px">A 59-page brand book and a national ceremony, from one team.</p></div>
- <p style="position:absolute;left:72px;top:820px;color:#fff;font:700 32px M">Branding and event by<br>Maamuus Event Management</p>${num(11)}`
+ <p style="position:absolute;left:72px;top:660px;color:#fff;font:700 32px M">Branding and event by<br>Maamuus Event Management</p><img src="file://../maamuus-brand/contact-bar.png" style="position:absolute;left:72px;top:1150px;width:936px;border-radius:14px;box-shadow:0 12px 30px #0005;z-index:5">${num(11)}`
 ];
 const html=`<html><head><style>@font-face{font-family:M;src:url(file://${F}m.woff2);font-weight:100 900}@font-face{font-family:R;src:url(file://${F}r.woff2);font-weight:300 900}
 *{margin:0;box-sizing:border-box}body{background:#777}.s{width:1080px;height:1350px;position:relative;overflow:hidden;background:#fff;font-family:R}
