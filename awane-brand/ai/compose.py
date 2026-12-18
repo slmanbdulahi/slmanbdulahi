@@ -52,6 +52,16 @@ def pen():
     save(im, f"{OUT}/pen.jpg")
 
 
+def menu():
+    # local FLUX scene (stable-diffusion.cpp); printed inside the four mounting bolts
+    im = load(f"{RAW}/menu.png")
+    im = print_flat(im, [(102, 202), (678, 202), (678, 650), (102, 650)], art("menu_board_wide"), shade=1.0, texture=0.35, opacity=0.97, fit="cover")
+    save(im, f"{OUT}/menu.jpg")
+
+
 if __name__ == "__main__":
-    for f in (apron, tshirt, book, cup, pen):
+    only = set(sys.argv[1:])
+    for f in (apron, tshirt, book, cup, pen, menu):
+        if only and f.__name__ not in only:
+            continue
         f(); print("composed", f.__name__)

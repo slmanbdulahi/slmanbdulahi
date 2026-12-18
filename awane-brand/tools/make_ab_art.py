@@ -140,6 +140,24 @@ ART["menu_board"] = ((1600, 2200), f"""
  {sect}
 </div>""")
 
+# 7b. landscape departure board for the photographed wall board (655 x 525 surface)
+cells = ""
+for t, ar, en, items in MENU:
+    it = "".join(f'<div style="display:flex;justify-content:space-between;font-size:40px;padding:10px 0" class="s"><span>{n}</span>'
+                 f'<span style="font-variant-numeric:tabular-nums;font-weight:700">{p}</span></div>' for n, p in items)
+    cells += (f'<div style="border-top:4px solid {CREAM};padding-top:22px">'
+              f'<div style="display:flex;justify-content:space-between;align-items:baseline">'
+              f'<span class="num" style="font-size:96px;color:{GOLD if en=="FAJR" else CREAM}">{t}</span>'
+              f'<span class="cap" style="font-size:24px">{en}</span><span class="k" dir="rtl" style="font-size:48px">{ar}</span></div>'
+              f'<div style="margin-top:12px">{it}</div></div>')
+ART["menu_board_wide"] = ((1600, 1282), f"""
+<div style="width:1600px;height:1282px;background:{ESP};color:{CREAM};padding:150px 90px 80px">
+ <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:46px">
+  <div style="display:flex;align-items:center;gap:30px">{sym(110)}<span class="k" dir="rtl" style="font-size:96px">أوان</span></div>
+  <div class="cap" style="font-size:26px;text-align:right">Departures<br><span style="opacity:.6">prices in KES</span></div></div>
+ <div style="display:grid;grid-template-columns:1fr 1fr;column-gap:90px;row-gap:40px">{cells}</div>
+</div>""")
+
 # 8. receipt: ordered -> ready, full bleed white thermal paper
 ART["receipt"] = ((700, 1300), f"""
 <div style="width:700px;height:1300px;background:#FFFFFF;color:{ESP};padding:70px 60px" class="s">
