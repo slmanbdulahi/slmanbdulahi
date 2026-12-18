@@ -166,6 +166,19 @@ ART["fascia"] = ((3000, 600), f"""
  <div class="num" style="font-size:200px;color:{GOLD}">05:12</div>
 </div>""")
 
+# 6b. book cover sized for the photographed book (415 x 493 surface)
+ART["book_cover_photo"] = ((1400, 1663), ART["book_cover"][1].replace("height:1900px", "height:1663px").replace("margin-top:90px", "margin-top:30px").replace("font-size:330px;line-height:1.1", "font-size:230px;line-height:1.1").replace("font-size:120px;font-weight:600", "font-size:96px;font-weight:600"))
+
+# 2b. cup sleeve, visible front only (wrapped with a cylinder warp in the photo)
+ART["sleeve_front"] = ((1000, 760), f"""
+<div style="width:1000px;height:760px;background:{TERRA};color:{CREAM};position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px">
+ <div style="position:absolute;left:60px;top:-40px;width:8px;height:900px;background:{CREAM};transform:rotate(18deg);transform-origin:top"></div>
+ <div style="position:absolute;right:60px;top:-40px;width:8px;height:900px;background:{CREAM};transform:rotate(-18deg);transform-origin:top"></div>
+ <div style="display:flex;align-items:center;gap:30px">{sym(150, ring=CREAM, bean=TERRA)}<span class="k" dir="rtl" style="font-size:150px;line-height:1.1">أوان</span></div>
+ <div class="num" style="font-size:190px;margin-top:10px">05:12</div>
+ <div class="cap" style="font-size:30px;margin-top:14px">Fajr · the time has come</div>
+</div>""")
+
 
 def main():
     with sync_playwright() as p:
