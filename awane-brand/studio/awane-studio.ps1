@@ -108,7 +108,7 @@ foreach ($cand in @("py -3.12", "python")) {
     try {
         $exe, $arg = $cand.Split(" ", 2)
         $v = if ($arg) { & $exe $arg --version 2>&1 } else { & $exe --version 2>&1 }
-        if ("$v" -match "Python 3\.(1[0-3])") { $py = $cand; break }
+        if ("$v" -match "Python 3\.(1[0-4])") { $py = $cand; break }
     } catch {}
 }
 if (-not $py) { Winget-Install "Python.Python.3.12" $null; $py = "py -3.12" }
