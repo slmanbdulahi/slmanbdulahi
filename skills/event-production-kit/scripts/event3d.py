@@ -758,6 +758,7 @@ if __name__ == "__main__":
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
     ap = argparse.ArgumentParser(); ap.add_argument("--look", required=True); ap.add_argument("--tex", required=True); ap.add_argument("--out", required=True)
     ap.add_argument("--scenes", default=None); ap.add_argument("--quality", default="draft")
+    ap.add_argument("--plain", action="store_true", help="ignore look.json premium (fast layout checks)")
     a = ap.parse_args(argv)
     LOOK.update(json.load(open(a.look)))
     RED = L("primary", RED); DEEP = L("deep", RED); GOLD = L("accent", GOLD); BLACK = L("dark", BLACK)
@@ -765,9 +766,18 @@ if __name__ == "__main__":
         if f.endswith(".png"):
             TX[f[:-4]] = os.path.abspath(os.path.join(a.tex, f))
     os.makedirs(a.out, exist_ok=True); q = Q[a.quality]
+    PREM = bool(L("premium.assets")) and not a.plain
+    if PREM:
+        import premium
+        premium.setup(L, L("premium.assets"))
     names = (a.scenes or ",".join(L("scenes", list(SCENES)))).split(",")
     for name in names:
         t0 = time.time(); SCENES[name](q)
+        if PREM:
+            import premium, dress
+            premium.photographic(q); dress.DRESS[name](L)
         bpy.context.scene.render.filepath = os.path.join(os.path.abspath(a.out), f"{name}.png")
         bpy.ops.render.render(write_still=True); _IMG.clear()
+        if PREM:
+            premium.clear()
         print(f"rendered {name} in {time.time()-t0:.0f}s", flush=True)

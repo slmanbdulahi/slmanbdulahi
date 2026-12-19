@@ -85,3 +85,19 @@ New look.json keys:
 - `wayfinding` = {side, base}; `av.led_backdrop` (default true) puts led_main behind the AV rig.
 
 Traps found: the AV key light was hard-coded pink (now `av.glow`); clear glass on a dark set renders as grey fog at draft samples, so gold or lacquer reads better for awards.
+
+## Premium layer (edition 3: photographic look)
+
+Turns the clean CG scenes into dressed, lit, photographic ones. Off unless look.json has `"premium": {"assets": "<cache dir>"}`; `--plain` forces it off.
+
+1. Fetch free CC0 assets once (Poly Haven: HDRI light maps, PBR textures, plants, chandelier, sofa, vases):
+   `python3 scripts/fetch_assets.py --cache <cache dir>` (~190 MB).
+2. Render as usual with `event3d.py`. After each scene is built, `premium.photographic(q)` sets AgX colour, more samples (`psamples`), OIDN denoise; then `dress.DRESS[scene](L)` dresses it:
+   - real floors (terrazzo, marble, paving, concrete, velvet carpet), HDRI lighting with a plain camera background,
+   - plants and palms, chandeliers, linen cloth skirts with folds, place settings (charger, plate, napkin, glasses),
+   - faceless stylised people (standing, seated, abaya and hijab) in brand-neutral clothing, haze and light beams on stage.
+3. Finish with `python3 scripts/post.py IN_DIR OUT_DIR [--bloom .35 --vignette .22 --grain .012]` (folders, not files).
+
+Cost: ~100-280 s per scene at final (1600x1000) on 4 cores. Two jobs in parallel share the cores; it is not faster.
+Traps: people placed in front of a desk or backdrop hide the brand; check drafts and move them to the sides. Gold flower spheres read as plastic; ivory blooms read as real.
+People stay stylised on purpose (no faces): say so in the deck.

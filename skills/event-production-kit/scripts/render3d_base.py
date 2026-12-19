@@ -14,7 +14,7 @@ import bpy
 import bmesh
 from mathutils import Vector, Matrix
 
-Q = {"draft": dict(res=(800, 500), samples=16), "final": dict(res=(1600, 1000), samples=40), "hi": dict(res=(2400, 1500), samples=64)}
+Q = {"draft": dict(res=(800, 500), samples=16), "final": dict(res=(1600, 1000), samples=40, psamples=128), "hi": dict(res=(2400, 1500), samples=64, psamples=256)}
 
 
 # ---------------------------------------------------------------- basics
