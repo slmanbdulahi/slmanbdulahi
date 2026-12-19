@@ -1,0 +1,56 @@
+{
+ "primary": "#0E3D6B",
+ "deep": "#06203E",
+ "accent": "#E8BD63",
+ "dark": "#04162C",
+ "carpet": "#0A1F3A",
+ "moods": {
+  "banquet": "night",
+  "vip": "warm"
+ },
+ "env": {
+  "night": "#0A0B10",
+  "night_floor": "#14182A",
+  "room": "#10131C",
+  "floor": "#14161F",
+  "wood_floor": false,
+  "wall": "#171B26"
+ },
+ "stage": {
+  "screens": "wide",
+  "truss": true,
+  "skirt": "#04162C",
+  "deck": "#0B1F38",
+  "edge": "#E8BD63",
+  "wash": "#D8B46A",
+  "room": "#141B2A",
+  "truss_color": "#1A1A1E",
+  "podium_side": "#0E3D6B"
+ },
+ "vip": {
+  "body": "#1A2A3F",
+  "cushion": "#C9A24A",
+  "metal": "#C9A24A",
+  "tabletop": "#C9A24A",
+  "rug": "#0A1F3A"
+ },
+ "chairs": {
+  "gala": {
+   "type": "chiavari",
+   "color": "#C9A24A",
+   "metal": true
+  },
+  "conference": {
+   "type": "chiavari",
+   "color": "#C9A24A",
+   "metal": true
+  }
+ },
+ "banquet": {
+  "cloth": "#0A2340",
+  "runner": "#C9A24A",
+  "flowers": "#E8BD63",
+  "wall": "#04162C",
+  "festoon": true
+ }
+}

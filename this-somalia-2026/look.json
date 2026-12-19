@@ -1,0 +1,91 @@
+{
+ "primary": "#0E3D6B",
+ "deep": "#06203E",
+ "accent": "#E8BD63",
+ "dark": "#04162C",
+ "carpet": "#0B2A4A",
+ "moods": {
+  "booth": "studio",
+  "expo_street": "day",
+  "tents": "day",
+  "stage": "dusk",
+  "av_rig": "night",
+  "vip": "warm",
+  "seating": "studio",
+  "registration": "studio",
+  "banquet": "night"
+ },
+ "env": {
+  "studio": "#EFEDE8",
+  "room": "#EFE9E0",
+  "floor": "#C3AE92",
+  "wood_floor": true,
+  "wall": "#F2EFEA",
+  "sky": "#A8C8E8",
+  "ground": "#A89F92",
+  "night": "#06070A",
+  "night_floor": "#121622"
+ },
+ "booth": {
+  "type": "island",
+  "frame": "#CBB89B",
+  "platform": "#EDE3D2",
+  "floor": "#0B2A4A",
+  "edge_light": "#E8BD63",
+  "tower_glow": 0.95,
+  "counter_side": "#0E3D6B",
+  "counter_top": "#EDE3D2",
+  "carpet": "#0B2A4A"
+ },
+ "tents": {
+  "fabric": "#FBFAF7",
+  "flags": true,
+  "over_booths": true
+ },
+ "stage": {
+  "screens": "wide",
+  "truss": true,
+  "skirt": "#04162C",
+  "deck": "#0B1F38",
+  "edge": "#E8BD63",
+  "wash": "#2E8BC8",
+  "room": "#16243A",
+  "truss_color": "#1A1A1E",
+  "podium_side": "#0E3D6B"
+ },
+ "av": {
+  "backdrop": "#06203E",
+  "glow": "#1B6FA8",
+  "leds": "#E8BD63"
+ },
+ "vip": {
+  "body": "#E2D6C2",
+  "cushion": "#0E3D6B",
+  "metal": "#C9A24A",
+  "tabletop": "#C9A24A",
+  "rug": "#0B2A4A"
+ },
+ "chairs": {
+  "conference": {
+   "type": "modern",
+   "color": "#E7DECF",
+   "legs": "#C9A24A"
+  },
+  "gala": {
+   "type": "chiavari",
+   "color": "#C9A24A",
+   "metal": true
+  },
+  "booth": {
+   "type": "stool",
+   "color": "#0E3D6B"
+  }
+ },
+ "banquet": {
+  "cloth": "#0A2340",
+  "runner": "#C9A24A",
+  "flowers": "#E8BD63",
+  "wall": "#04162C",
+  "festoon": true
+ }
+}
