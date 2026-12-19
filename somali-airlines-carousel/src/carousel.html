@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Somali Airlines relaunch — 20-slide carousel</title>
+<style>
+@font-face{font-family:Montserrat;src:url(fonts/Montserrat-VF.ttf);font-weight:100 900}
+@font-face{font-family:Rubik;src:url(fonts/Rubik-VF.ttf);font-weight:300 900}
+@font-face{font-family:Kufi;src:url(fonts/NotoKufiArabic-VF.ttf);font-weight:100 900}
+:root{--blue:#4189DD;--deep:#1D5FB4;--navy:#0B2545;--pale:#E8F0FA;--gold:#C8A04A;--white:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#888;font-family:Rubik,sans-serif;color:var(--navy);display:flex;flex-direction:column;gap:40px;padding:40px;align-items:center}
+.s{width:1080px;height:1350px;position:relative;overflow:hidden;background:var(--blue);color:#fff;display:flex;flex-direction:column}
+.s.white{background:#fff;color:var(--navy)}
+.s.navy{background:var(--navy)}
+.s.pale{background:var(--pale);color:var(--navy)}
+h1,h2,.h{font-family:Montserrat,sans-serif;font-weight:800;line-height:1;letter-spacing:-.02em}
+h1{font-size:104px}
+h2{font-size:76px}
+p{font-size:34px;line-height:1.45;max-width:880px}
+.lab{font-family:Montserrat;font-weight:700;font-size:22px;letter-spacing:.28em;text-transform:uppercase}
+/* chrome */
+.top{position:absolute;top:0;left:0;right:0;height:96px;display:flex;align-items:center;justify-content:space-between;padding:0 64px;z-index:3}
+.top .lab{font-size:19px}
+.num{font-family:Montserrat;font-weight:800;font-size:24px;letter-spacing:.05em}
+.bot{position:absolute;bottom:0;left:0;right:0;height:96px;display:flex;align-items:center;justify-content:space-between;padding:0 64px;z-index:3;font-family:Montserrat;font-weight:700;font-size:22px}
+.bot .sw{display:flex;align-items:center;gap:12px}
+.bot .sw::after{content:"";width:46px;height:4px;background:currentColor;display:block}
+.body{position:absolute;left:64px;right:64px;top:96px;bottom:96px;display:flex;flex-direction:column}
+/* photo layout: photo top, blue panel below */
+.ph{position:absolute;left:0;right:0;top:0;height:760px;background-size:cover;background-position:center}
+.ph + .panel{position:absolute;left:0;right:0;top:760px;bottom:0;padding:56px 64px 110px;display:flex;flex-direction:column;gap:24px}
+.stripe{height:14px;background:var(--blue);position:absolute;left:0;right:0}
+.stripe::after{content:"";position:absolute;left:0;right:0;top:14px;height:5px;background:var(--navy)}
+.chip{display:inline-flex;align-items:center;gap:14px;background:var(--deep);color:#fff;border-radius:999px;padding:14px 28px;font-family:Montserrat;font-weight:700;font-size:24px;letter-spacing:.06em}
+.tag{position:absolute;top:120px;left:64px;z-index:3;background:var(--navy);color:#fff;font-family:Montserrat;font-weight:700;font-size:20px;letter-spacing:.2em;padding:12px 20px;text-transform:uppercase}
+.gold{color:var(--gold)}
+.big{font-family:Montserrat;font-weight:800;line-height:.95;letter-spacing:-.03em}
+.grid{display:grid;gap:0}
+.cell{padding:36px 34px;border-top:3px solid currentColor}
+.cell .big{font-size:84px}
+.cell span{display:block;font-size:26px;line-height:1.35;margin-top:10px}
+.sym{position:absolute;opacity:1}
+ul.l{list-style:none;display:flex;flex-direction:column;gap:0}
+ul.l li{font-size:31px;line-height:1.35;padding:20px 0;border-top:2px solid rgba(255,255,255,.35);display:grid;grid-template-columns:90px 1fr;align-items:baseline}
+.white ul.l li,.pale ul.l li{border-color:#c9d7ea}
+ul.l li b{font-family:Montserrat;font-weight:800;font-size:26px}
+/* pattern tiles (kept to one edge, never under text) */
+.pat{position:absolute;display:grid;grid-template-columns:repeat(var(--c),1fr)}
+.pat i{display:block;width:var(--t);height:var(--t);position:relative;overflow:hidden}
+.t1{background:var(--deep)} .t1::after{content:"";position:absolute;inset:0;background:var(--pale);border-radius:0 0 100% 0}
+.t2{background:var(--pale)} .t2::after{content:"";position:absolute;left:0;right:0;bottom:0;height:50%;background:var(--blue);border-radius:999px 999px 0 0}
+.t3{background:#fff} .t3::after{content:"";position:absolute;inset:0;background:var(--deep);clip-path:polygon(0 0,100% 100%,0 100%)}
+.t4{background:var(--blue)} .t4::after{content:"";position:absolute;inset:18%;border-radius:50%;border:calc(var(--t)*.12) solid #fff}
+.t5{background:var(--deep)} .t5::after{content:"";position:absolute;inset:30%;background:#fff;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.t6{background:var(--pale)} .t6::after{content:"";position:absolute;inset:0;background:var(--blue);border-radius:100% 0 0 0}
+/* boarding pass */
+.bp{background:#fff;color:var(--navy);border-radius:28px;display:grid;grid-template-columns:1fr 250px;overflow:hidden}
+.bp .main{padding:40px 44px}
+.bp .stub{background:var(--pale);border-left:4px dashed var(--blue);padding:40px 30px;display:flex;flex-direction:column;justify-content:space-between}
+.bp .hd{background:var(--navy);color:#fff;margin:-40px -44px 30px;padding:26px 44px;display:flex;justify-content:space-between;align-items:center}
+.bp .f{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 20px}
+.bp .f div small{display:block;font-family:Montserrat;font-weight:700;font-size:15px;letter-spacing:.2em;color:var(--deep)}
+.bp .f div b{font-family:Montserrat;font-weight:800;font-size:30px}
+.bar{height:90px;background:repeating-linear-gradient(90deg,var(--navy) 0 4px,transparent 4px 7px,var(--navy) 7px 9px,transparent 9px 14px,var(--navy) 14px 20px,transparent 20px 23px)}
+.press{display:flex;flex-direction:column;gap:0}
+.press div{padding:26px 0;border-top:2px solid #c9d7ea}
+.press b{font-family:Montserrat;font-weight:800;font-size:34px;display:block}
+.press span{font-size:27px;line-height:1.35}
+.step{display:grid;grid-template-columns:120px 1fr;gap:0 24px;padding:26px 0;border-top:2px solid rgba(255,255,255,.35)}
+.step .big{font-size:64px;color:var(--pale)}
+.step h3{font-family:Montserrat;font-weight:800;font-size:38px;line-height:1.1}
+.step p{font-size:27px;margin-top:6px}
+</style>
+</head>
+<body>
+
+<!-- 01 COVER -->
+<section class="s" id="s01">
+  <div class="ph" style="height:820px;background-image:url(img/still-6.jpg);background-position:40% 50%"></div>
+  <div class="stripe" style="top:820px"></div>
+  <div style="position:absolute;left:64px;right:64px;top:880px">
+    <div class="lab" style="margin-bottom:22px;color:var(--pale)">Case study · 20 slides</div>
+    <h1 style="font-size:92px">We brought<br>Somali Airlines home.</h1>
+  </div>
+  <div class="bot"><span>Maamuus Event Management</span><span class="sw">Swipe</span></div>
+  <img src="logo/logo-white.svg" style="position:absolute;top:866px;right:64px;height:56px;z-index:3" alt="">
+  <div class="top" style="justify-content:flex-end"><span class="num" style="color:var(--navy)">01/20</span></div>
+</section>
+
+<!-- 02 THE MOMENT -->
+<section class="s navy">
+  <div class="top"><span class="lab">The moment</span><span class="num">02/20</span></div>
+  <div class="body" style="justify-content:center;gap:40px">
+    <div class="big" style="font-size:300px;color:var(--blue)">35</div>
+    <h2 style="font-size:80px">years without a national airline.</h2>
+    <p style="color:#cfe0f7">Somali Airlines stopped flying in 1991. In 2026 it came back. Our job was to give that return the welcome a whole country had waited for.</p>
+  </div>
+  <div class="bot"><span>Maamuus Event Management</span><span class="sw">Swipe</span></div>
+</section>
+
+<!-- 03 HERITAGE -->
+<section class="s white">
+  <div class="top"><span class="lab" style="color:var(--deep)">Since 1964</span><span class="num">03/20</span></div>
+  <div class="body" style="justify-content:center">
+    <h2 style="margin-bottom:46px">The story we were carrying</h2>
+    <ul class="l">
+      <li><b style="color:var(--blue)">1964</b>First flight, on a Douglas DC-3.</li>
+      <li><b style="color:var(--blue)">1965</b>Mogadishu to Aden opens the world.</li>
+      <li><b style="color:var(--blue)">1979</b>More than 125,000 passengers a year.</li>
+      <li><b style="color:var(--blue)">1991</b>The flights stop.</li>
+      <li><b style="color:var(--gold)">2026</b>The blue flag returns to the sky.</li>
+    </ul>
+  </div>
+  <div class="bot"><span>Maamuus Event Management</span><span class="sw" style="color:var(--blue)">Swipe</span></div>
+</section>
+
+<!-- 04 THE BRIEF -->
+<section class="s">
+  <div class="top"><span class="lab">The brief</span><span class="num">04/20</span></div>
+  <div class="body" style="justify-content:center;gap:40px">
+    <h2 style="font-size:84px">One ceremony.<br>On a live airport apron.<br>In front of the nation.</h2>
+    <p>Somali Airlines asked us to plan, build and run the full inauguration at Aden Adde International Airport, Mogadishu. Stage to seating, chairs to catering, carpet to cockpit door.</p>
+  </div>
+  <div class="pat" style="--c:2;--t:130px;right:0;bottom:96px"><i class="t1"></i><i class="t5"></i><i class="t6"></i><i class="t2"></i></div>
+  <div class="bot"><span>Maamuus Event Management</span><span class="sw">Swipe</span></div>
+</section>
+
+<!-- 05 PARTNERS -->
+<section class="s pale">
+  <div class="top"><span class="lab" style="color:var(--deep)">Who did what</span><span class="num">05/20</span></div>
+  <div class="body" style="justify-content:center">
+    <h2 style="margin-bottom:40px">Five teams.<br>One run sheet.</h2>
+    <ul class="l">
+      <li><b style="color:var(--blue)">01</b><span><b style="font-size:31px">Maamuus</b> · design, production, setup and the day itself</span></li>
+      <li><b style="color:var(--blue)">02</b><span><b style="font-size:31px">Somali Airlines</b> · the client, power and security sweeps</span></li>
+      <li><b style="color:var(--blue)">03</b><span><b style="font-size:31px">The Ministry &amp; Villa Somalia</b> · protocol and guest list</span></li>
+      <li><b style="color:var(--blue)">04</b><span><b style="font-size:31px">Civil Aviation Authority</b> · apron access and badges</span></li>
+      <li><b style="color:var(--blue)">05</b><span><b style="font-size:31px">Gulub Media</b> · documentary and broadcast</span></li>
+    </ul>
+  </div>
+  <div class="bot"><span>Maamuus Event Management</span><span class="sw" style="color:var(--blue)">Swipe</span></div>
+</section>
+
+<!-- 06 TIMELINE -->
+<section class="s navy">
+  <div class="top"><span class="lab">The clock</span><span class="num">06/20</span></div>
+  <div class="body" style="justify-content:center">
+    <div class="big" style="font-size:220px;color:var(--blue)">9 days</div>
+    <h2 style="font-size:60px;margin:18px 0 46px">from signature to ceremony.</h2>
+    <ul class="l">
+      <li><b>4 Dec</b><span style="padding-left:40px">Contract signed. Crew and trucks onto the apron.</span></li>
+      <li><b>10 Dec</b><span style="padding-left:40px">Full site built and handed over.</span></li>
+      <li><b>12 Dec</b><span style="padding-left:40px">Date moves. We hold the site, ready.</span></li>
+      <li><b class="gold">13 Dec</b><span style="padding-left:40px">Launch day.</span></li>
+    </ul>
+  </div>
+  <div class="bot"><span>Maamuus Event Management</span><span class="sw">Swipe</span></div>
+</section>
+
+<!-- 07 3D -->
+<section class="s">
+  <div class="ph" style="background-image:url(img/still-1.jpg);background-position:55% 50%"></div>
+  <div class="panel">
+    <div class="lab" style="color:var(--pale)">Step 1 · Design</div>
+    <h2>We built it in 3D first.</h2>
+    <p style="font-size:30px">Before one chair arrived, the client walked the route, security checked every sightline and every supplier built to the same plan.</p>
+  </div>
+  <div class="top"><span></span><span class="num" style="color:var(--navy)">07/20</span></div>
+  <div class="bot"><span>Maamuus Event Management</span><span class="sw">Swipe</span></div>
+</section>
+
+<!-- 08 AIRCRAFT -->
+<section class="s">
+  <div class="ph" style="background-image:url(img/still-6.jpg);background-position:30% 50%"></div>
+  <div class="panel">
+    <div class="lab" style="color:var(--pale)">Aircraft on stand</div>
+    <h2>Nose to the guests.<br>Livery to the cameras.</h2>
+    <p style="font-size:30px">We parked the aircraft so every press position got the hero shot.</p>
+  </div>
+  <div class="top"><span></span><span class="num" style="color:var(--navy)">08/20</span></div>
+  <div class="bot"><span>Maamuus Event Management</span><span class="sw">Swipe</span></div>
+</section>
+
+<!-- 09 STAIRS -->
+<section class="s">
+  <div class="ph" style="background-image:url(img/still-11.jpg);background-position:35% 50%"></div>
+  <div class="panel">
+    <div class="lab" style="color:var(--pale)">Stairs and arrival</div>
+    <h2>The carpet starts at the bottom step.</h2>
+    <p style="font-size:30px">Branded airstairs at the forward door, red carpet from the aircraft to the stage.</p>
+  </div>
+  <div class="top"><span></span><span class="num">09/20</span></div>
+  <div class="bot"><span>Maamuus Event Management</span><span class="sw">Swipe</span></div>
+</section>
+
+<!-- 10 RED CARPET -->
+<section class="s">
+  <div class="ph" style="background-image:url(img/still-16.jpg);background-position:60% 50%"></div>
+  <div class="panel">
+    <div class="lab" style="color:var(--pale)">The procession</div>
+    <h2>One unbroken line.</h2>
+    <p style="font-size:30px">The route turns at right angles, so the walk to the stage can be seen from every seat.</p>
+  </div>
+  <div class="top"><span></span><span class="num">10/20</span></div>
+  <div class="bot"><span>Maamuus Event Management</span><span class="sw">Swipe</span></div>
+</section>
+
+<!-- 11 STAGE -->
+<section class="s">
+  <div class="ph" style="background-image:url(img/still-20.jpg);background-position:50% 60%"></div>
+  <div class="panel">
+    <div class="lab" style="color:var(--pale)">Stage and sound</div>
+    <h2>A 10 × 3 m stage, built at camera height.</h2>
+    <p style="font-size:30px">Two 6 × 3 m LED screens, branded podium, full PA, lighting and backup power.</p>
+  </div>
+  <div class="top"><span></span><span class="num">11/20</span></div>
+  <div class="bot"><span>Maamuus Event Management</span><span class="sw">Swipe</span></div>
+</section>
+
+<!-- 12 VIP -->
+<section class="s">
+  <div class="ph" style="background-image:url(img/still-25.jpg);background-position:50% 60%"></div>
+  <div class="panel">
+    <div class="lab" style="color:var(--pale)">The pavilion</div>
+    <h2>Dressed in the national colours.</h2>
+    <p style="font-size:30px">Blue-and-white draping, gold VIP seating up front and room for 300 guests behind.</p>
+  </div>
+  <div class="top"><span></span><span class="num">12/20</span></div>
+  <div class="bot"><span>Maamuus Event Management</span><span class="sw">Swipe</span></div>
+</section>
+
+<!-- 13 CORRIDOR -->
+<section class="s">
+  <div class="ph" style="background-image:url(img/still-33.jpg);background-position:50% 50%"></div>
+  <div class="panel">
+    <div class="lab" style="color:var(--pale)">Guest flow and security</div>
+    <h2>One checked entrance.</h2>
+    <p style="font-size:30px">A screened walkway beside the terminal kept guests away from the airside route.</p>
+  </div>
+  <div class="top"><span></span><span class="num">13/20</span></div>
+  <div class="bot"><span>Maamuus Event Management</span><span class="sw">Swipe</span></div>
+</section>
+
+<!-- 14 BRANDING -->
+<section class="s white">
+  <div class="top"><span class="lab" style="color:var(--deep)">Step 2 · Branding</span><span class="num">14/20</span></div>
+  <div class="body" style="justify-content:center">
+    <h2 style="margin-bottom:20px">Blue from<br>across the apron.</h2>
+    <p style="font-size:30px;margin-bottom:34px">We carried the new identity onto every surface guests and cameras could see.</p>
+    <ul class="l" style="max-width:700px">
+      <li><b style="color:var(--blue)">→</b>Main banner and stage backdrop</li>
+      <li><b style="color:var(--blue)">→</b>Media wall and ribbon photo frame</li>
+      <li><b style="color:var(--blue)">→</b>Entrance arch and 3D airline lettering</li>
+      <li><b style="color:var(--blue)">→</b>Teardrop and table flags, brochures</li>
+      <li><b style="color:var(--blue)">→</b>Somali Airlines office, roll-ups and counter</li>
+    </ul>
+  </div>
+  <div class="pat" style="--c:1;--t:150px;right:0;top:300px"><i class="t2"></i><i class="t5"></i><i class="t3"></i><i class="t6"></i><i class="t4"></i></div>
+  <div class="bot"><span>Maamuus Event Management</span><span class="sw" style="color:var(--blue)">Swipe</span></div>
+</section>
+
+<!-- 15 INVITATION -->
+<section class="s">
+  <div class="top"><span class="lab">The invitation</span><span class="num">15/20</span></div>
+  <div class="body" style="justify-content:center;gap:44px">
+    <h2>Every guest got a boarding pass.</h2>
+    <div class="bp">
+      <div class="main">
+        <div class="hd"><img src="logo/logo-white.svg" style="height:40px" alt=""><span class="lab" style="font-size:16px">Honoured guest</span></div>
+        <div class="h" style="font-size:25px;margin-bottom:26px">KU SOO DHAWOOW : WELCOME ABOARD</div>
+        <div class="f">
+          <div><small>FLIGHT</small><b>SO 2026</b></div>
+          <div><small>DATE</small><b>13/12/26</b></div>
+          <div><small>TIME</small><b>14:30</b></div>
+          <div><small>GATE</small><b>01</b></div>
+          <div><small>SEAT</small><b>1A</b></div>
+          <div><small>FROM</small><b>MGQ</b></div>
+        </div>
+      </div>
+      <div class="stub">
+        <img src="logo/symbol-blue.svg" style="height:70px;align-self:flex-start" alt="">
+        <div class="bar"></div>
+      </div>
+    </div>
+    <p>Somali and English, side by side. Guests felt they were boarding before they arrived.</p>
+  </div>
+  <div class="bot"><span>Maamuus Event Management</span><span class="sw">Swipe</span></div>
+</section>
+
+<!-- 16 HOSPITALITY -->
+<section class="s pale">
+  <div class="top"><span class="lab" style="color:var(--deep)">Step 3 · Hospitality</span><span class="num">16/20</span></div>
+  <div class="body" style="justify-content:center">
+    <h2 style="margin-bottom:46px">The details people take home.</h2>
+    <div class="grid" style="grid-template-columns:1fr 1fr;color:var(--navy)">
+      <div class="cell"><div class="big" style="color:var(--blue)">300</div><span>branded food boxes, cups and service ware</span></div>
+      <div class="cell"><div class="big" style="color:var(--blue)">30</div><span>gold VIP chairs for dignitaries</span></div>
+      <div class="cell"><div class="big" style="color:var(--blue)">10</div><span>custom airline uniforms, fitted</span></div>
+      <div class="cell"><div class="big" style="color:var(--blue)">10</div><span>hosts and hostesses to welcome guests</span></div>
+    </div>
+  </div>
+  <div class="bot"><span>Maamuus Event Management</span><span class="sw" style="color:var(--blue)">Swipe</span></div>
+</section>
+
+<!-- 17 PROGRAMME -->
+<section class="s navy">
+  <div class="top"><span class="lab">Step 4 · The day</span><span class="num">17/20</span></div>
+  <div class="body" style="justify-content:center">
+    <h2 style="margin-bottom:30px">13 December 2026</h2>
+    <div class="step"><div class="big">01</div><div><h3>Three aircraft land</h3><p>The new fleet taxis to the ceremony stand.</p></div></div>
+    <div class="step"><div class="big">02</div><div><h3>Traditional dancers</h3><p>Somali dance greets guests and crew.</p></div></div>
+    <div class="step"><div class="big">03</div><div><h3>The president speaks</h3><p>H.E. Hassan Sheikh Mohamud addresses the nation.</p></div></div>
+    <div class="step"><div class="big">04</div><div><h3>A new generation in blue</h3><p>Young cabin crew are presented in new uniforms.</p></div></div>
+    <div class="step"><div class="big" style="color:var(--gold)">05</div><div><h3>Boarding</h3><p>The president walks the carpet and boards.</p></div></div>
+  </div>
+  <div class="bot"><span>Maamuus Event Management</span><span class="sw">Swipe</span></div>
+</section>
+
+<!-- 18 BY THE NUMBERS -->
+<section class="s">
+  <div class="top"><span class="lab">By the numbers</span><span class="num">18/20</span></div>
+  <div class="body" style="justify-content:center">
+    <div class="grid" style="grid-template-columns:1fr 1fr">
+      <div class="cell"><div class="big">300</div><span>guests on the apron</span></div>
+      <div class="cell"><div class="big">3</div><span>aircraft in Somali Airlines livery</span></div>
+      <div class="cell"><div class="big">9</div><span>days from contract to ceremony</span></div>
+      <div class="cell"><div class="big">2</div><span>LED screens, 6 × 3 m each</span></div>
+      <div class="cell"><div class="big">1</div><span>head of state on our red carpet</span></div>
+      <div class="cell"><div class="big gold">35</div><span>years of waiting, over</span></div>
+    </div>
+  </div>
+  <div class="bot"><span>Maamuus Event Management</span><span class="sw">Swipe</span></div>
+</section>
+
+<!-- 19 PRESS -->
+<section class="s white">
+  <div class="top"><span class="lab" style="color:var(--deep)">The coverage</span><span class="num">19/20</span></div>
+  <div class="body" style="justify-content:center">
+    <h2 style="margin-bottom:36px">The world was watching.</h2>
+    <div class="press">
+      <div><b>Al Jazeera</b><span>Somalia relaunches national airline after 35-year absence</span></div>
+      <div><b>SONNA</b><span>The return of the White Star</span></div>
+      <div><b>The Tribune, India</b><span>Somali Airlines takes to skies again</span></div>
+      <div><b>Modern Ghana · Voice of Nigeria · MyJoyOnline</b><span>Africa covers the return</span></div>
+    </div>
+  </div>
+  <div class="bot"><span>Maamuus Event Management</span><span class="sw" style="color:var(--blue)">Swipe</span></div>
+</section>
+
+<!-- 20 CLOSE -->
+<section class="s">
+  <div class="top"><span class="lab">Thank you</span><span class="num">20/20</span></div>
+  <img src="logo/symbol-white.svg" style="position:absolute;right:-220px;top:150px;height:900px;opacity:.16" alt="">
+  <div class="body" style="justify-content:center;gap:34px">
+    <h1 style="font-size:110px">Our skies.<br>Our pride.<br>Our future.</h1>
+    <p>Thank you, Somali Airlines, for trusting us with your return.</p>
+    <div style="margin-top:30px;background:#fff;color:var(--navy);padding:40px 44px;max-width:820px">
+      <div class="h" style="font-size:44px">Planning a national moment?</div>
+      <div style="font-size:30px;margin-top:10px">Maamuus Event Management · Mogadishu · Baidoa</div>
+      <div class="h" style="font-size:34px;color:var(--deep);margin-top:16px">maamuus.so</div>
+    </div>
+  </div>
+  <div class="bot"><span>Maamuus Event Management</span><span></span></div>
+</section>
+
+</body>
+</html>
