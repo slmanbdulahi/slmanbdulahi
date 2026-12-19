@@ -16,13 +16,18 @@ SIZES = {  # name: (w, h) px  — real proportions of the built object
     "booth_back": (1475, 1200),    # 295 x 240 cm, cut into panel_b1..3
     "booth_side": (983, 1200),     # 195 x 240 cm, cut into panel_s1..2
     "fascia": (2950, 200), "counter": (1000, 1000),
-    "island_wall": (2400, 1200), "island_side": (1300, 1200), "tower": (700, 3600), "ring": (2940, 210),
+    "island_wall": (1368, 1200), "island_side": (880, 1200),   # faces 3.42 x 3.0 m and 2.2 x 3.0 m "tower": (700, 3600), "ring": (2940, 210),
     "valance": (2400, 240), "flag": (600, 2000),
     "led_main": (3200, 1200), "led_left": (1920, 1080), "led_right": (1920, 1080), "led_side": (800, 1600),
     "podium": (750, 1150), "confidence": (1920, 1080),
     "vip_backdrop": (2600, 1000), "desk_front": (2000, 900), "media_wall": (2000, 1200),
+    "facade": (2400, 1200),        # 12 x 6 m venue front, tiled behind outdoor scenes
+    "totem": (800, 2100), "totem_1": (800, 2100), "totem_2": (800, 2100), "totem_3": (800, 2100),
+    "badge": (1050, 1480), "badge_1": (1050, 1480), "badge_2": (1050, 1480), "badge_3": (1050, 1480), "badge_4": (1050, 1480),
+    "lanyard": (1800, 104), "trophy_plate": (1080, 350), "trophy_mark": (800, 800),
     "speaker_grill": (400, 400), "neutral_back": (1475, 1200), "neutral_fascia": (2950, 200),
 }
+ALPHA = {"trophy_mark"}   # rendered with a transparent background (give the HTML body background:transparent)
 CUT = {"booth_back": ("panel_b", 3), "booth_side": ("panel_s", 2), "neutral_back": ("npanel_b", 3)}
 
 ap = argparse.ArgumentParser(); ap.add_argument("--art", required=True); ap.add_argument("--out", required=True)
@@ -44,7 +49,7 @@ with sync_playwright() as p:
     br = p.chromium.launch(**kw)
     for name, (w, h), f in jobs:
         pg = br.new_page(viewport={"width": w, "height": h}); pg.goto("file://" + f); pg.wait_for_timeout(600)
-        pg.screenshot(path=os.path.join(a.out, name + ".png")); pg.close(); print("rendered", name, w, h)
+        pg.screenshot(path=os.path.join(a.out, name + ".png"), omit_background=name in ALPHA); pg.close(); print("rendered", name, w, h)
     br.close()
 
 # brand-neutral defaults, so a missing neighbour booth never blocks a render

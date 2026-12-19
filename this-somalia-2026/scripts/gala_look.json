@@ -6,7 +6,8 @@
  "carpet": "#0A1F3A",
  "moods": {
   "banquet": "night",
-  "vip": "warm"
+  "vip": "warm",
+  "trophy": "night"
  },
  "env": {
   "night": "#0A0B10",
@@ -51,6 +52,18 @@
   "runner": "#C9A24A",
   "flowers": "#E8BD63",
   "wall": "#04162C",
-  "festoon": true
+  "festoon": false,
+  "centre": "tall",
+  "uplight": "#E8BD63",
+  "stand": "#C9A24A"
+ },
+ "trophy": {
+  "shape": "arch",
+  "plinth": "#0A1E36",
+  "metal": false,
+  "backdrop": "#070B12",
+  "material": "gold",
+  "frame_x": 0.3,
+  "lens": 42
  }
 }

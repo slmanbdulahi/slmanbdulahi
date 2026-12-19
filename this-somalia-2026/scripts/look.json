@@ -13,18 +13,24 @@
   "vip": "warm",
   "seating": "studio",
   "registration": "studio",
-  "banquet": "night"
+  "banquet": "night",
+  "trophy": "night",
+  "wayfinding": "warm",
+  "badges": "studio"
  },
  "env": {
   "studio": "#EFEDE8",
   "room": "#EFE9E0",
-  "floor": "#C3AE92",
-  "wood_floor": true,
+  "floor": "#CFC4B4",
+  "wood_floor": false,
   "wall": "#F2EFEA",
   "sky": "#A8C8E8",
-  "ground": "#A89F92",
+  "ground": "#D9CDB9",
   "night": "#06070A",
-  "night_floor": "#121622"
+  "night_floor": "#121622",
+  "paving": true,
+  "sun_elev": 42,
+  "sun_az": 200
  },
  "booth": {
   "type": "island",
@@ -86,6 +92,20 @@
   "runner": "#C9A24A",
   "flowers": "#E8BD63",
   "wall": "#04162C",
-  "festoon": true
+  "festoon": false,
+  "centre": "tall",
+  "uplight": "#E8BD63",
+  "stand": "#C9A24A"
+ },
+ "trophy": {
+  "shape": "arch",
+  "plinth": "#0A1E36",
+  "metal": false,
+  "backdrop": "#070B12",
+  "material": "gold"
+ },
+ "wayfinding": {
+  "side": "#0E3D6B",
+  "base": "#C9A24A"
  }
 }

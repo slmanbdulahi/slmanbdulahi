@@ -101,10 +101,23 @@ def round_table(loc, cloth=None, runner=None, r=0.9, chairs=None, n=8):
     tb = lathe("cloth", [(0.001, 0.765), (r, 0.765), (r + 0.03, 0.745), (r + 0.07, 0.0)], 64)
     tb.data.materials.append(mat("clothm", cloth, 0.8)); tb.location = loc
     rn = box_uv("runner", 0.32, 2 * r + 0.18, 0.006, {"side": mat("runm", runner, 0.6)}); rn.location = (loc[0], loc[1], 0.77)
-    v = lathe("vase", [(0.001, 0), (0.07, 0), (0.06, 0.25), (0.08, 0.30), (0.001, 0.30)], 24); v.location = (loc[0], loc[1], 0.77)
-    v.data.materials.append(mat("vasem", "#E8E8EA", 0.05, metal=0.0))
-    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.16, location=(loc[0], loc[1], 1.17)); f = bpy.context.object; smooth(f)
-    f.data.materials.append(mat("flower", L("banquet.flowers", RED), 0.7)); f.scale = (1, 1, 0.75)
+    if L("banquet.centre", "bowl") == "tall":
+        # tall slim stand with a low bloom and three candles at its foot: sightlines stay open across the table
+        v = lathe("vase", [(0.001, 0), (0.09, 0), (0.09, 0.012), (0.018, 0.03), (0.014, 0.62), (0.07, 0.66), (0.001, 0.66)], 32)
+        v.location = (loc[0], loc[1], 0.77); v.data.materials.append(mat("vasem", L("banquet.stand", GOLD), 0.22, metal=0.9))
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.15, location=(loc[0], loc[1], 1.52)); f = bpy.context.object; smooth(f)
+        f.data.materials.append(mat("flower", L("banquet.flowers", RED), 0.75)); f.scale = (1, 1, 0.6)
+        for k in range(3):
+            a = 2 * math.pi * k / 3 + 0.4; cx, cy = loc[0] + math.cos(a) * 0.2, loc[1] + math.sin(a) * 0.2
+            c = lathe("candle", [(0.001, 0), (0.028, 0), (0.028, 0.09 + 0.03 * k), (0.001, 0.09 + 0.03 * k)], 16)
+            c.location = (cx, cy, 0.77); c.data.materials.append(mat("candm", "#FFF4E2", 0.4, emit=0.6))
+            d = bpy.data.lights.new("flame", "POINT"); d.energy = 4; d.color = (1, 0.72, 0.4); d.shadow_soft_size = 0.02
+            o = bpy.data.objects.new("flame", d); o.location = (cx, cy, 0.77 + 0.13 + 0.03 * k); link(o)
+    else:
+        v = lathe("vase", [(0.001, 0), (0.07, 0), (0.06, 0.25), (0.08, 0.30), (0.001, 0.30)], 24); v.location = (loc[0], loc[1], 0.77)
+        v.data.materials.append(mat("vasem", "#E8E8EA", 0.05, metal=0.0))
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.16, location=(loc[0], loc[1], 1.17)); f = bpy.context.object; smooth(f)
+        f.data.materials.append(mat("flower", L("banquet.flowers", RED), 0.7)); f.scale = (1, 1, 0.75)
     for k in range(n if chairs else 0):
         a = 2 * math.pi * k / n
         place_chair(chairs, (loc[0] + math.cos(a) * (r + 0.32), loc[1] + math.sin(a) * (r + 0.32), 0), math.degrees(a) - 90)
@@ -315,7 +328,9 @@ def stool_meshes(col, legs):
 def mood(name, q):
     if name == "day":
         init(q, L("env.sky", "#9CC0E6")); bpy.context.scene.world.node_tree.nodes["Background"].inputs[1].default_value = 0.9
-        backdrop((0, 90, 30), 600); sun(50, 210, 3.0); floor_plane(L("env.ground", "#A39F98"), 0.85, 600)
+        backdrop((0, 90, 30), 600); sun(L("env.sun_elev", 50), L("env.sun_az", 210), 3.0); floor_plane(L("env.ground", "#A39F98"), 0.85, 600)
+        if L("env.paving", False):
+            paving()
     elif name == "dusk":
         init(q, "#F2B48A"); bpy.context.scene.world.node_tree.nodes["Background"].inputs[1].default_value = 0.55
         sun(12, 250, 2.2).data.color = (1, 0.72, 0.5); floor_plane(L("env.ground", "#8E857C"), 0.8, 600)
@@ -327,6 +342,32 @@ def mood(name, q):
         floor_plane(L("env.floor", "#BFA182"), 0.5, 60, wood=L("env.wood_floor", True))
     else:  # studio
         init(q, L("env.studio", "#ECECEC")); studio_lights(0.55); cyclorama(L("env.studio", "#EEEDEC"), 0.9, depth=9)
+
+
+def facade(y, w=48.0, h=6.0):
+    """Optional venue front behind outdoor scenes (texture facade.png, e.g. the hotel's arcade). Without it the ground
+    meets the sky in an empty line, which reads as unfinished."""
+    if "facade" not in TX:
+        return None
+    n = max(1, round(w / 12)); seg = w / n
+    for i in range(n):
+        tex_panel(f"fac{i}", seg, h, t("facade"), (-w / 2 + seg * (i + 0.5), y, h / 2), 0, rough=0.8, d=0.3, side=L("env.facade_side", "#EFE8DC"))
+    return True
+
+
+def paving(col=None, size=120, tile=1.2):
+    """Stone paving for outdoor scenes: a subtle tile grid so the ground reads as a forecourt, not a void."""
+    bpy.ops.mesh.primitive_plane_add(size=size, location=(0, 0, 0.001)); f = bpy.context.object
+    m = mat("paving", col or L("env.ground", "#D6CBB8"), 0.75); nt = m.node_tree; b = nt.nodes["Principled BSDF"]
+    br = nt.nodes.new("ShaderNodeTexBrick"); br.inputs["Scale"].default_value = size / tile / 2
+    br.inputs["Mortar Size"].default_value = 0.006; br.offset = 0.0
+    c = lin(col or L("env.ground", "#D6CBB8"))
+    br.inputs["Color1"].default_value = (*c, 1); br.inputs["Color2"].default_value = (*[v * 0.93 for v in c], 1)
+    br.inputs["Mortar"].default_value = (*[v * 0.78 for v in c], 1)
+    tc = nt.nodes.new("ShaderNodeTexCoord"); nt.links.new(tc.outputs["UV"], br.inputs["Vector"])
+    nt.links.new(br.outputs["Color"], b.inputs["Base Color"])
+    f.data.materials.append(m)
+    return f
 
 
 def M(scene, default):
@@ -354,8 +395,10 @@ def island(loc, rz=0, w=6.0, d=4.0, chairs=None):
     plat = box_uv("plat", w, d, 0.1, {"side": mat("platm", L("booth.platform", "#EDEDEB"), 0.4), "top": mat("platt", L("booth.floor", "#D8D5CF"), 0.3)}, bevel=0.01)
     plat.location = (0, 0, 0.05); plat.parent = root
     ed = box_uv("pedge", w, 0.02, 0.03, {"side": mat("pedg", L("booth.edge_light", RED), 0.3, emit=3.0)}); ed.location = (0, -d / 2 - 0.005, 0.08); ed.parent = root
-    wl = box_uv("iwall", w * 0.62, 0.3, 3.0, {"front": mat("iwf", tex=t("island_wall"), rough=0.5), "side": mat("iws", L("booth.wall_side", "#FFFFFF"), 0.5)}, bevel=0.01)
-    wl.location = (-w * 0.19, d / 2 - 0.25, 1.6); wl.parent = root
+    # feature wall starts where the side wall ends, so no artwork hides behind it (face = 3.42 x 3.0 m at w=6)
+    ww = w * 0.62 - 0.3
+    wl = box_uv("iwall", ww, 0.3, 3.0, {"front": mat("iwf", tex=t("island_wall"), rough=0.5), "side": mat("iws", L("booth.wall_side", "#FFFFFF"), 0.5)}, bevel=0.01)
+    wl.location = (-w / 2 + 0.3 + ww / 2, d / 2 - 0.25, 1.6); wl.parent = root
     sd = box_uv("iside", 0.3, d * 0.55, 3.0, {"right": mat("isf", tex=t("island_side", "island_wall"), rough=0.5), "side": mat("iws", L("booth.wall_side", "#FFFFFF"), 0.5)}, bevel=0.01)
     sd.location = (-w / 2 + 0.15, d / 2 - d * 0.275 - 0.1, 1.6); sd.parent = root
     tw = box_uv("tower", 0.7, 0.7, 3.6, {"front": mat("twf", tex=t("tower"), rough=0.35, emit=L("booth.tower_glow", 0.8)), "left": mat("twf2", tex=t("tower"), rough=0.35, emit=L("booth.tower_glow", 0.8)), "side": mat("tws", "#FFFFFF", 0.4)}, bevel=0.01)
@@ -366,7 +409,7 @@ def island(loc, rz=0, w=6.0, d=4.0, chairs=None):
     for a in (0, 120, 240):
         r = math.radians(a); bm = bmesh.new(); bm_cyl(bm, (0.4 + math.cos(r) * 1.6, math.sin(r) * 1.6, 3.95), (0.4 + math.cos(r) * 1.6, math.sin(r) * 1.6, 6.0), 0.004, 4)
         c = bm_obj("cable", bm, mat("cab", "#222222", 0.4)); c.parent = root
-    cnt = box_uv("icnt", 1.6, 0.6, 1.05, {"front": mat("icf", tex=t("counter"), rough=0.4), "side": mat("ics", L("booth.counter_side", "#FFFFFF"), 0.35), "top": mat("ict", L("booth.counter_top", "#FFFFFF"), 0.2)}, bevel=0.01)
+    cnt = box_uv("icnt", 1.05, 0.6, 1.05, {"front": mat("icf", tex=t("counter"), rough=0.4), "side": mat("ics", L("booth.counter_side", "#FFFFFF"), 0.35), "top": mat("ict", L("booth.counter_top", "#FFFFFF"), 0.2)}, bevel=0.01)
     cnt.location = (0.9, -d / 2 + 0.9, 0.625); cnt.parent = root
     if chairs:
         for k, x in enumerate((-0.5, 0.1)):
@@ -401,6 +444,7 @@ def S_expo_street(q):
         if L("tents.over_booths", True):
             pagoda((x, -0.25, 0), 3.1, 2.75, 1.25, t("valance") if i == 2 else None, fabric=L("tents.fabric", "#FBFBFA"))
     ch.location = (80, 80, 0)
+    facade(L("env.facade_y_expo", 5.5))
     camera((4.6, -8.8, 1.75), (-0.4, 0.2, 1.75), 28)
 
 
@@ -436,6 +480,7 @@ def S_tents(q):
         for y in (-3.2, -0.8, 1.6):
             flag((-2.9, y, 0), 0)
     ch.location = (90, 90, 0)
+    facade(L("env.facade_y_tents", 15.5))
     camera((-5.2, -9.6, 1.7), (0.4, 2.6, 1.9), 26)
 
 
@@ -493,7 +538,10 @@ def S_stage(q):
 def S_av_rig(q):
     mood(M("av_rig", "night"), q)
     cyclorama(L("av.backdrop", "#141416"), 0.7, depth=6)
-    glow = box_uv("glow", 9, 0.05, 6, {"side": mat("gl", L("av.glow", DEEP), 1.0, emit=0.25)}); glow.location = (0, 5.8, 3.0)
+    if L("av.led_backdrop", True) and "led_main" in TX:
+        tex_panel("avled", 8.0, 3.0, t("led_main"), (0, 4.6, 2.6), emit=1.6, rough=0.3, d=0.12, side="#050506")
+    else:
+        glow = box_uv("glow", 9, 0.05, 6, {"side": mat("gl", L("av.glow", DEEP), 1.0, emit=0.25)}); glow.location = (0, 5.8, 3.0)
     for x in (-1.9, 1.9):
         bm = bmesh.new(); bm_cyl(bm, (x, 0.6, 0), (x, 0.6, 1.6), 0.02)
         for a in (0, 120, 240):
@@ -522,7 +570,8 @@ def S_av_rig(q):
         mic_stand((x, -0.2, 0), rz, 1.45)
     for x in (-3, 3):
         spot((x, -3.5, 4.5), (0, 0.4, 0.9), 900, 40)
-    spot((0, 3.5, 4.5), (0, 0, 1.2), 1200, 50, (1, 0.25, 0.3))
+    gc = L("av.glow", DEEP); gr, gg, gb = (int(gc[i:i + 2], 16) / 255 for i in (1, 3, 5))
+    spot((0, 3.5, 4.5), (0, 0, 1.2), 1200, 50, (max(gr, .3), max(gg, .3), max(gb, .3)))
     area((0, -5, 2.5), (0, 0, 1), 250, 6)
     camera((0.9, -6.4, 1.7), (0.05, 0.2, 1.0), 33)
 
@@ -565,12 +614,17 @@ def S_banquet(q):
         for x in ((-4.6, -1.5, 1.6, 4.7) if r != 1 else (-3.05, 0.05, 3.15)):
             round_table((x, y, 0), chairs=ch)
     ch.location = (90, 90, 0)
-    if L("banquet.festoon", True):
+    if L("banquet.festoon", False):
         for i in range(7):
             for j in range(3):
                 d = bpy.data.lights.new("bulb", "POINT"); d.energy = 25; d.color = (1, 0.8, 0.55); d.shadow_soft_size = 0.05
                 o = bpy.data.objects.new("bulb", d); o.location = (-6 + i * 2, -1 + j * 3.3, 3.6); link(o)
                 bpy.ops.mesh.primitive_uv_sphere_add(radius=0.05, location=o.location); b = bpy.context.object; b.data.materials.append(mat("bulbm", "#FFD9A0", 0.3, emit=12))
+    uc = L("banquet.uplight", None)
+    if uc:                                              # wall washers along the back wall, in the brand's accent
+        ur, ug, ub = (int(uc[i:i + 2], 16) / 255 for i in (1, 3, 5))
+        for x in (-12, -9, -6, 6, 9, 12):
+            spot((x, 8.9, 0.15), (x, 9.4, 6.0), 900, 28, (ur, ug, ub))
     for x in (-4, 0, 4):
         spot((x, -5, 6), (x * 0.6, 2.5, 0.8), 2600, 45, (1, 0.88, 0.75))
     area((0, -8, 3), (0, 2, 1), 400, 10)
@@ -590,8 +644,114 @@ def S_registration(q):
     camera((1.4, -5.6, 1.6), (0, 0.6, 1.1), 32)
 
 
+# ---------------------------------------------------------------- awards, wayfinding, badges
+
+def glass(name, tint="#F4F8FF", rough=0.02):
+    m = bpy.data.materials.new(name); m.use_nodes = True; b = m.node_tree.nodes["Principled BSDF"]
+    b.inputs["Base Color"].default_value = (*lin(tint), 1); b.inputs["Roughness"].default_value = rough
+    b.inputs["Transmission Weight"].default_value = 1.0; b.inputs["IOR"].default_value = 1.5
+    return m
+
+
+def arch_prism(name, w, h, d, m, seg=32):
+    """Extruded arch (rectangle with a round top), standing on z=0, centred on x, depth along y. UVs map the front face
+    0-1 so an etched texture can sit on it."""
+    r = w / 2; hs = h - r; pts = [(-r, 0.0), (r, 0.0), (r, hs)]
+    pts += [(r * math.cos(math.pi * i / seg), hs + r * math.sin(math.pi * i / seg)) for i in range(1, seg)]
+    pts += [(-r, hs)]
+    bm = bmesh.new(); fr = [bm.verts.new((x, -d / 2, z)) for x, z in pts]; bk = [bm.verts.new((x, d / 2, z)) for x, z in pts]
+    bm.faces.new(fr[::-1]); bm.faces.new(bk); n = len(pts)
+    for i in range(n):
+        bm.faces.new((fr[i], fr[(i + 1) % n], bk[(i + 1) % n], bk[i]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)   # glass needs outward normals or it renders as grey fog
+    o = bm_obj(name, bm, m); bv = o.modifiers.new("bev", "BEVEL"); bv.width = min(w, d) * 0.06; bv.segments = 3
+    return o
+
+
+def trophy(loc, s=1.0, rz=0):
+    """Award: an arch of clear crystal with the mark etched on its face, on a solid plinth with an engraved plate.
+    look.json trophy = {shape: arch|slab, plinth: #hex, metal: true}; textures trophy_mark (alpha PNG), trophy_plate."""
+    root = empty("trophy", loc, (0, 0, rz))
+    W, H, D = 0.16 * s, 0.30 * s, 0.05 * s
+    pl = box_uv("plinth", W * 1.35, D * 2.0, 0.07 * s, {"front": mat("plf", tex=t("trophy_plate"), rough=0.3, metal=0.0) if "trophy_plate" in TX else mat("plm", L("trophy.plinth", GOLD), 0.25, metal=0.9 if L("trophy.metal", True) else 0),
+                                                         "side": mat("plm", L("trophy.plinth", GOLD), 0.25, metal=0.9 if L("trophy.metal", True) else 0)}, bevel=0.003 * s)
+    pl.location = (0, 0, 0.035 * s); pl.parent = root
+    tm = L("trophy.material", "crystal")              # crystal | gold | #hex (solid lacquer)
+    cm = glass("crys") if tm == "crystal" else mat("trm", L("trophy.gold", "#D9A845") if tm == "gold" else tm, 0.3, metal=1.0 if tm == "gold" else 0.0, coat=0.3)
+    if L("trophy.shape", "arch") == "slab":
+        cr = box_uv("crystal", W, D, H, {"side": cm}, bevel=0.004 * s); cr.location = (0, 0, 0.07 * s + H / 2)
+    else:
+        cr = arch_prism("crystal", W, H, D, cm); cr.location = (0, 0, 0.07 * s)
+    cr.parent = root
+    if "trophy_mark" in TX:
+        me = bpy.data.meshes.new("etch"); hw = W * 0.34
+        me.from_pydata([(-hw, 0, -hw), (hw, 0, -hw), (hw, 0, hw), (-hw, 0, hw)], [], [(0, 1, 2, 3)])
+        uv = me.uv_layers.new(name="UVMap")
+        for li, u in zip(range(4), [(0, 0), (1, 0), (1, 1), (0, 1)]):
+            uv.data[li].uv = u
+        e = bpy.data.objects.new("etch", me); link(e); e.data.materials.append(mat("etchm", "#FFFFFF", 0.6, tex=t("trophy_mark"), alpha_tex=True, emit=0.15))
+        e.location = (0, -D / 2 - 0.0008, 0.07 * s + H * 0.58); e.parent = root
+    return root
+
+
+def S_trophy(q):
+    """Award product shot: three crystals on a low plinth, one light from above, rim light in the accent."""
+    mood(M("trophy", "night"), q)
+    cyclorama(L("trophy.backdrop", "#0B0D12"), 0.6, depth=3)
+    plinth = box_uv("stagep", 1.4, 0.6, 0.12, {"side": mat("stg", L("trophy.stand", "#14161D"), 0.35), "top": mat("stgt", L("trophy.stand_top", "#1A1D26"), 0.18)}, bevel=0.01)
+    plinth.location = (0, 0.1, 0.06)
+    for x, sc, rz in ((-0.36, 0.9, 14), (0, 1.12, 0), (0.36, 0.9, -14)):
+        trophy((x, 0.1, 0.12), sc, rz)
+    spot((0, -0.6, 2.6), (0, 0.1, 0.3), 260, 26, (1, 0.97, 0.92))
+    ac = L("accent", GOLD); ar, ag, ab = (int(ac[i:i + 2], 16) / 255 for i in (1, 3, 5))
+    spot((0, 1.6, 0.9), (0, 0.1, 0.35), 220, 40, (ar, ag, ab)); spot((-1.4, 0.8, 0.8), (0, 0.1, 0.3), 90, 40, (ar, ag, ab))
+    area((-1.6, -1.2, 0.9), (0, 0.1, 0.3), 28, 0.6); area((1.7, -0.6, 0.5), (0, 0.1, 0.3), 6, 0.4)
+    fx = L("trophy.frame_x", 0.0)                     # >0 leaves room for type on the left of the frame
+    camera((0.05 - fx, -1.75, 0.42), (-fx, 0.1, 0.31), L("trophy.lens", 58), dof=2.8)
+
+
+def totem(loc, tex, rz=0, w=0.8, h=2.1, d=0.25):
+    root = empty("totem", loc, (0, 0, rz))
+    b = box_uv("tot", w, d, h, {"front": mat("totf" + tex[-10:], tex=tex, rough=0.45), "back": mat("totb" + tex[-10:], tex=tex, rough=0.45),
+                                "side": mat("tots", L("wayfinding.side", "#FFFFFF"), 0.4)}, bevel=0.012)
+    b.location = (0, 0, h / 2 + 0.04); b.parent = root
+    base = box_uv("totbase", w + 0.06, d + 0.06, 0.04, {"side": mat("totbm", L("wayfinding.base", "#1A1A1C"), 0.3, metal=0.6)}); base.location = (0, 0, 0.02); base.parent = root
+    return root
+
+
+def S_wayfinding(q):
+    """Lobby wayfinding: three freestanding totems (textures totem_1..3, or one totem.png) and the room around them."""
+    mood(M("wayfinding", "warm"), q)
+    room = box_uv("rw", 30, 0.2, 9, {"side": mat("rwm", L("env.wall", "#EFEDEA"), 0.9)}); room.location = (0, 3.4, 4.5)
+    texs = [t(f"totem_{i}", "totem") for i in (1, 2, 3)]
+    for (x, y, rz), tx in zip(((-1.5, 0.9, 14), (0.0, 0.3, 0), (1.55, 1.2, -16)), texs):
+        totem((x, y, 0), tx, rz)
+    for x in (-2.5, 0, 2.5):
+        spot((x, -2.4, 4.2), (x * 0.6, 0.8, 1.2), 520, 50, (1, 0.94, 0.86))
+    camera((0.3, -5.6, 1.45), (0, 0.6, 1.15), 32)
+
+
+def S_badges(q):
+    """Delegate badges on lanyards, one per role (textures badge_1..4 or badge, lanyard)."""
+    mood(M("badges", "studio"), q)
+    bm = bmesh.new(); bm_cyl(bm, (-0.75, 0.05, 0.62), (0.75, 0.05, 0.62), 0.006, 16); bm_obj("rail", bm, mat("railm", L("accent", GOLD), 0.25, metal=0.9))
+    bw, bh = 0.105, 0.148
+    for i, x in enumerate((-0.24, -0.08, 0.08, 0.24)):
+        tx = t(f"badge_{i + 1}", "badge"); rz = (-9, 4, -3, 8)[i]
+        root = empty("b", (x, 0.05, 0), (0, 0, rz))
+        card = box_uv("card", bw, 0.002, bh, {"front": mat(f"bf{i}", tex=tx, rough=0.35, coat=0.4), "side": mat("bs", "#FFFFFF", 0.4)}, bevel=0.0006)
+        card.location = (0, -0.002, 0.62 - 0.30 - bh / 2); card.parent = root
+        clip = box_uv("clip", 0.014, 0.004, 0.022, {"side": mat("clipm", "#C9CCD1", 0.25, metal=0.9)}); clip.location = (0, -0.003, 0.62 - 0.30 + 0.008); clip.parent = root
+        for sgn in (-1, 1):                              # two straps meeting at the clip
+            ln = 0.31; ang = math.degrees(math.atan2(0.035, 0.30))
+            sp = box_uv("strap", 0.018, 0.0012, ln, {"side": mat("lan", tex=t("lanyard", "fascia"), rough=0.6)})
+            sp.location = (sgn * 0.0175, -0.002, 0.62 - 0.15); sp.rotation_euler = (0, math.radians(sgn * ang), 0); sp.parent = root
+    camera((0.03, -0.95, 0.30), (0, 0.05, 0.30), 50, dof=5.6)
+
+
 SCENES = {"booth": S_booth, "expo_street": S_expo_street, "tents": S_tents, "stage": S_stage, "av_rig": S_av_rig,
-          "vip": S_vip, "seating": S_seating, "banquet": S_banquet, "registration": S_registration}
+          "vip": S_vip, "seating": S_seating, "banquet": S_banquet, "registration": S_registration,
+          "trophy": S_trophy, "wayfinding": S_wayfinding, "badges": S_badges}
 
 if __name__ == "__main__":
     import json

@@ -21,36 +21,36 @@ def write(d, name, css, body):
     open(os.path.join(d, name + ".html"), "w").write(HEAD % css + body)
 
 # =====================================================================  FORUM SET
-# ---- island_wall 2400x1200 : the Opportunity Pavilion feature wall (3.7 x 3.0 m)
+# ---- island_wall 1368x1200 : the Opportunity Pavilion feature wall (3.42 x 3.0 m face)
 write(ART, "island_wall", """
 body{display:block;position:relative}
-.bg{position:absolute;inset:0}
-.ph{position:absolute;right:90px;top:70px;width:760px;height:1000px;overflow:hidden;border-radius:47% 47% 0 0 / 55% 55% 0 0}
-.tx{position:absolute;left:110px;top:210px;width:1320px}
-""", f"""
-<div class="bg day weave"></div>
-<div class="rays gold" style="left:-260px;bottom:-180px;width:1500px;height:750px;opacity:.13"></div>
-<div class="arch ph"><img src="assets/photo_coast_hero.jpg"></div>
-<div class="tx">
-  <div class="eyebrow" style="font-size:30px">Mogadishu &middot; 2&ndash;3 December 2026</div>
-  <div class="h1 white" style="font-size:146px;margin-top:34px">Unlocking<br>Somalia&rsquo;s<br><span class="gold">potential.</span></div>
-  <div class="rule" style="font-size:90px;margin:46px 0 34px"></div>
-  <div class="body" style="font-size:36px;max-width:1100px">Somali Tourism &amp; Hospitality Investment Summit</div>
-</div>
-<div style="position:absolute;left:110px;bottom:90px">{lockup('96px')}</div>
-""")
-
-# ---- island_side 1300x1200 : side wall of the pavilion (2.2 x 3.0 m)
-write(ART, "island_side", """
-body{display:block;position:relative}
-.col{position:absolute;left:90px;right:90px;top:140px}
+.ph{position:absolute;right:80px;top:80px;width:520px;height:780px;overflow:hidden;border-radius:47% 47% 0 0 / 55% 55% 0 0}
+.tx{position:absolute;left:96px;top:150px;width:640px}
 """, f"""
 <div class="bg day weave" style="position:absolute;inset:0"></div>
-<div class="rays gold" style="left:50%;transform:translateX(-50%);bottom:-120px;width:1500px;height:620px;opacity:.10"></div>
+<div class="rays gold" style="left:-300px;bottom:-200px;width:1300px;height:650px;opacity:.13"></div>
+<div class="arch ph"><img src="assets/photo_coast_hero.jpg"></div>
+<div class="tx">
+  <div class="eyebrow" style="font-size:24px">Mogadishu &middot; 2&ndash;3 Dec 2026</div>
+  <div class="h1 white" style="font-size:108px;margin-top:30px">Unlocking<br>Somalia&rsquo;s<br><span class="gold">potential.</span></div>
+  <div class="rule" style="font-size:70px;margin:40px 0 30px"></div>
+  <div class="body" style="font-size:30px;line-height:1.35">Somali Tourism &amp; Hospitality<br>Investment Summit</div>
+</div>
+<div style="position:absolute;left:96px;bottom:84px">{lockup('76px')}</div>
+<div class="eyebrow" style="position:absolute;right:80px;bottom:96px;font-size:22px">Invest &middot; Develop &middot; Experience</div>
+""")
+
+# ---- island_side 880x1200 : side wall of the pavilion (2.2 x 3.0 m)
+write(ART, "island_side", """
+body{display:block;position:relative}
+.col{position:absolute;left:70px;right:70px;top:120px}
+""", f"""
+<div class="bg day weave" style="position:absolute;inset:0"></div>
+<div class="rays gold" style="left:50%;transform:translateX(-50%);bottom:-120px;width:1200px;height:520px;opacity:.10"></div>
 <div class="col">
-  <div class="eyebrow" style="font-size:26px">Six opportunity areas</div>
-  <div class="hair" style="margin:28px 0 0"></div>
-  {''.join(f'<div style="padding:26px 0;border-bottom:1px solid rgba(255,255,255,.16)"><span class="num gold" style="font-size:26px">0{i}</span><div class="h2 white" style="font-size:46px;margin-top:8px">{t}</div></div>' for i,t in enumerate(["Coastal &amp; beach","Accommodation","Heritage &amp; culture","Nature &amp; eco","Tour &amp; transport","Skills &amp; infrastructure"],1))}
+  <div class="eyebrow" style="font-size:22px">Six opportunity areas</div>
+  <div class="hair" style="margin:24px 0 0"></div>
+  {''.join(f'<div style="padding:22px 0;border-bottom:1px solid rgba(255,255,255,.16)"><span class="num gold" style="font-size:22px">0{i}</span><div class="h2 white" style="font-size:40px;margin-top:6px">{t}</div></div>' for i,t in enumerate(["Coastal &amp; beach","Hotels &amp; resorts","Heritage &amp; culture","Nature &amp; eco","Tours &amp; transport","Skills &amp; training"],1))}
 </div>
 """)
 
@@ -222,7 +222,7 @@ body{display:block;position:relative}
 </div>
 <div style="position:absolute;left:90px;bottom:90px" class="num gold">
   <span style="font-size:150px">12</span><span style="font-size:80px">:00</span></div>
-<div style="position:absolute;right:90px;bottom:100px" class="eyebrow" style="font-size:28px">Day 01 &middot; Forum</div>
+<div style="position:absolute;right:90px;bottom:100px;font-size:28px" class="eyebrow">Day 01 &middot; Forum</div>
 """)
 
 # ---- desk_front 2000x900 : registration desk

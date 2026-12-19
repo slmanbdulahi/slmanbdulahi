@@ -63,3 +63,25 @@ Every key is optional; the defaults are neutral. The direction decides them.
   ambient + one sun and a backdrop invisible to light.
 - **Text split across panels**: design side walls as one column per 95 cm panel.
 - Draft renders take 3–6 s; read them all before finals (~40 s each at 1600×1000).
+
+## Added in edition 2 (tested on THIS Somalia 2026)
+
+New scenes: `trophy`, `wayfinding`, `badges`.
+
+| Texture | Size px | Used by |
+|---|---|---|
+| facade | 2400 x 1200 | venue front tiled behind `tents` and `expo_street` (optional; without it the ground meets an empty sky) |
+| totem_1..3 (or totem) | 800 x 2100 | `wayfinding` |
+| badge_1..4 (or badge) | 1050 x 1480 | `badges`, one per role |
+| lanyard | 1800 x 104 | `badges` straps |
+| trophy_mark | 800 x 800, transparent | etched on the award face (`render_html.py` keeps its alpha) |
+| trophy_plate | 1080 x 350 | award plinth front |
+| island_wall / island_side | 1368 x 1200 / 880 x 1200 | true face sizes; the old 2:1 artwork was squashed and its left edge hid behind the side wall |
+
+New look.json keys:
+- `env.paving` true draws a stone tile ground in day scenes; `env.sun_elev`, `env.sun_az` move the sun.
+- `banquet.centre` = bowl | tall (tall stand, low bloom, three lit candles); `banquet.uplight` = #hex wall washers; `banquet.festoon` now defaults to false (bulbs read as noise at render size).
+- `trophy` = {shape: arch|slab, material: crystal|gold|#hex, plinth, gold, frame_x (shift the trophies right to leave room for type), lens}.
+- `wayfinding` = {side, base}; `av.led_backdrop` (default true) puts led_main behind the AV rig.
+
+Traps found: the AV key light was hard-coded pink (now `av.glow`); clear glass on a dark set renders as grey fog at draft samples, so gold or lacquer reads better for awards.
