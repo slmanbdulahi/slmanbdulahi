@@ -4,7 +4,7 @@
 
 1. In ChatGPT, open **Explore GPTs → Create** (or a **Project**). Paste **Part A** into *Instructions*. Upload your logo (SVG or PNG) and the Dhulka Gabayga guidelines PDF as *Knowledge* files. Turn on **Image generation**.
 2. Start a chat and paste the prompts in **Part B**, one at a time, in order. Symbols come first.
-3. After each step, pick the best result, then type **"Lock it"**. ChatGPT keeps locked symbols as the reference for everything after.
+3. ChatGPT answers with prompts as text. Type **Draw it** only for the ones you want, so you don't spend all your image credits. Pick the best result, then type **"Lock it"**. ChatGPT keeps locked symbols as the reference for everything after.
 4. Bring the finished images back to Claude, which puts the real logo and text onto them and builds the PDFs.
 
 No ChatGPT Plus? Skip step 1 and paste Part A as the first message of a normal chat instead.
@@ -72,6 +72,14 @@ Headlines: Plus Jakarta Sans ExtraBold Italic. Body: Golos Text. Detail/ornament
 Real Somali people and places, warm morning or golden-hour light, natural colour, dignified, hopeful, never poverty imagery, never staged tourist clichés.
 People must be fictional, never resembling any real person. Modest dress appropriate to Somali culture.
 
+# CREDIT-SAVING MODE (always on — the user has limited image credits)
+- Default output is TEXT: a finished, copy-ready image prompt in a code block, plus the 3-line rationale. Do NOT generate an image unless the user types "Draw it" (or "Draw 1", "Draw 2"...).
+- One image per "Draw it". Never generate several images in one reply. Never regenerate on your own.
+- Put variations INSIDE one image (a 2x2 grid in a single picture) instead of making separate images.
+- If the user asks for a change, rewrite the prompt first and wait for "Draw it" again.
+- When a phase has many items (6 symbols, 12 scenes), write ALL the prompts as text in one reply, numbered, so the user can choose which to draw.
+- Keep a count: end each reply with "Images drawn so far: N".
+
 # HOW YOU WORK
 - Work in the phases the user asks for. Before drawing, write a 3-line design rationale (source object, what it says, how it is drawn).
 - For every image: 1:1 for symbols, 3:2 for scenes, 2:3 for posters, unless told otherwise.
@@ -85,13 +93,21 @@ People must be fictional, never resembling any real person. Modest dress appropr
 
 ## Part B — Prompts to run in order
 
+**Save your credits:** Part A puts ChatGPT in credit-saving mode. Each step below gives you the prompts as text first. Nothing is drawn until you type **Draw it**, and each "Draw it" makes one image, with variations inside it as a grid. To write every symbol prompt at once without drawing anything, paste this first:
+
+```
+Credit-saving mode. Write the 6 symbol prompts as text only, numbered 1-6, ready to copy. Do not draw anything yet.
+```
+
+Then type `Draw 1`, check it, and type `Draw 2`, and so on. Skip any you don't need. You can also copy the prompts into another image tool, such as Gemini, Ideogram or Midjourney, to save ChatGPT credits.
+
 ### Step 1 — Symbols: the six poles (do this first)
 
 Paste once, then ask for each symbol one at a time.
 
 ```
 Phase 1: SYMBOLS. Draw the six poles (Lixda tiir) as a matching icon family, following the SYMBOL STYLE exactly.
-Start with symbol 1 only. Give me 4 variations side by side in one 2x2 image, 1:1, each on a flat Ciid #F4EBDD background, drawn in Habeen #0A2D63.
+Start with symbol 1 only. Write the image prompt (do not draw yet) for 4 variations side by side in ONE 2x2 image, 1:1, each on a flat Ciid #F4EBDD background, drawn in Habeen #0A2D63.
 Symbol 1: Martisoor — the Somali shaah kettle: rounded body, long curved spout, small lid knob, a thin curl of steam, a small glass of tea beside it.
 Before drawing, give me your 3-line rationale.
 ```
