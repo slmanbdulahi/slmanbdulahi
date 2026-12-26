@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Night deck</title>
+<meta name="claude:search" content="A two-deck DJ mixer in the browser that plays original synthesized dance tracks. Load tracks onto spinning turntables, beat-sync them, ride the crossfader, cut the EQ, sweep filters, add echo and fire airhorn, riser and drop pads. Dark club-booth look with vinyl platters and a coral accent, like a DJ controller or a virtual mixing console.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Archivo+Narrow:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c1517;--panel:#142225;--panel2:#1b2d31;--line:#2a4247;--ink:#ecf1ee;--dim:#9fb3b1;--acc:#ff5a3c;--sand:#e9d6a6;--teal:#3fc1b0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+button{font:600 15px Archivo,sans-serif;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 14px;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sand);outline-offset:2px}
+button.on{background:var(--acc);border-color:var(--acc);color:#1a0c08}
+header{max-width:1240px;margin:0 auto;padding:22px 16px 10px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+h1{font:800 clamp(32px,6vw,52px)/1.05 Archivo,sans-serif;margin:0}
+header p{margin:4px 0 0;color:var(--dim);max-width:60ch}
+#start{background:var(--acc);border-color:var(--acc);color:#1a0c08;font-size:17px;padding:0 22px}
+main{max-width:1240px;margin:0 auto;padding:0 16px 40px}
+.booth{display:grid;grid-template-columns:minmax(0,1fr) 230px minmax(0,1fr);gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:16px}
+.deck{display:grid;gap:12px;align-content:start}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.top b{font:800 26px Archivo,sans-serif;color:var(--acc)}
+.title{font-weight:800;font-size:19px;line-height:1.2}
+.meta{color:var(--dim);font-size:14px}
+.platter{position:relative;width:min(100%,300px);aspect-ratio:1;margin:0 auto;border-radius:50%;background:#070b0c;box-shadow:0 0 0 8px #0a1012,0 0 0 9px var(--line);touch-action:none;cursor:grab}
+.vinyl{position:absolute;inset:4%;border-radius:50%;background:repeating-radial-gradient(circle,#111 0 2px,#1d1f20 2px 4px)}
+.label{position:absolute;inset:33%;border-radius:50%;display:grid;place-items:center;text-align:center;font:800 12px/1.1 Archivo,sans-serif;color:#120a06;padding:8px}
+.label::after{content:"";position:absolute;width:8px;height:8px;border-radius:50%;background:#070b0c}
+.mark{position:absolute;left:50%;top:4%;width:4px;height:30%;margin-left:-2px;background:var(--sand);border-radius:2px}
+.steps{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:3px}
+.steps i{height:12px;border-radius:3px;background:var(--panel2)}
+.steps i:nth-child(4n+1){background:#24393d}
+.steps i.now{background:var(--acc)}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.row button{flex:1 1 70px}
+.pitch{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px;color:var(--dim)}
+.bpm{font:800 22px Archivo,sans-serif;color:var(--ink);min-width:4.2ch;text-align:end}
+input[type=range]{accent-color:var(--acc);width:100%;height:28px}
+.mixer{display:grid;gap:10px;align-content:start;background:var(--panel2);border-radius:16px;padding:12px}
+.chans{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ch{display:grid;gap:4px;text-align:center}
+.ch h3{margin:0;font:800 18px Archivo,sans-serif;color:var(--acc)}
+.ch label{font-size:13px;color:var(--dim);display:grid}
+input.vol{writing-mode:vertical-lr;direction:rtl;height:130px;width:32px;margin:4px auto}
+.meter{height:10px;border-radius:5px;background:#0a1214;overflow:hidden}
+.meter div{height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--sand) 70%,var(--acc))}
+.xf{font-size:13px;color:var(--dim);text-align:center}
+h2{font:800 24px/1.1 Archivo,sans-serif;margin:30px 0 12px}
+.pads{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.pads button{min-height:72px;font-size:17px;background:var(--panel);text-align:start;padding:10px 14px;display:grid;gap:2px}
+.pads button small{color:var(--dim);font-weight:400;font-size:13px}
+.pads button:active,.pads button.hit{background:var(--acc);color:#1a0c08}
+.pads button.hit small{color:#1a0c08}
+.crate{display:grid;gap:8px}
+.track{display:grid;grid-template-columns:16px minmax(0,1fr) auto auto;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 10px 8px 14px}
+.dot{width:14px;height:14px;border-radius:50%}
+.track span{color:var(--dim);font-size:14px}
+.track button{padding:0 12px}
+.note{color:var(--dim);font-size:13px;margin-top:14px}
+kbd{font:600 12px Archivo Narrow,sans-serif;border:1px solid var(--line);border-radius:4px;padding:0 4px}
+@media(max-width:860px){.booth{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.mixer{grid-column:1/-1;order:3}}
+@media(max-width:560px){.booth{grid-template-columns:minmax(0,1fr);padding:12px}.track{grid-template-columns:14px minmax(0,1fr) auto auto;gap:8px}.track span{display:none}}
+@media(prefers-reduced-motion:reduce){.vinyl{transform:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Night deck</h1>
+    <p>Two turntables, one mixer, six original tracks made live in your browser. Drop a track on each deck, sync, and blend.</p>
+  </div>
+  <button id="start">Start the set</button>
+</header>
+<main>
+  <section class="booth">
+    <div class="deck" id="deckA"></div>
+    <div class="mixer">
+      <div class="chans" id="chans"></div>
+      <div class="meter"><div id="meter"></div></div>
+      <label class="xf" for="xfade">Crossfader · A ⟷ B</label>
+      <input type="range" id="xfade" min="0" max="1" step="0.01" value="0.5">
+      <label class="xf" for="master">Master</label>
+      <input type="range" id="master" min="0" max="1" step="0.01" value="0.8">
+    </div>
+    <div class="deck" id="deckB"></div>
+  </section>
+
+  <h2>Pads</h2>
+  <div class="pads" id="pads"></div>
+
+  <h2>Crate</h2>
+  <div class="crate" id="crate"></div>
+  <p class="note">Keys: <kbd>A</kbd> play deck A · <kbd>L</kbd> play deck B · <kbd>1</kbd>–<kbd>4</kbd> pads · <kbd>←</kbd><kbd>→</kbd> crossfader. Drag a platter to bend its tempo and nudge it into line. All tracks are synthesized on the spot; nothing is streamed.</p>
+</main>
+
+<script>
+{
+const TRACKS=[
+ {n:'Harbour Lights',g:'House',bpm:124,root:55,c:'#ff5a3c',k:'x...x...x...x...',s:'....x.......x...',h:'..x...x...x...x.',b:[0,null,0,12,null,0,null,7,0,null,0,12,null,3,null,5],ch:[[0,3,7],[-4,0,3],[-2,2,5],[-5,-2,2]],ld:'stab'},
+ {n:'Sand Circuit',g:'Tech',bpm:126,root:49,c:'#e9d6a6',k:'x...x...x...x..x',s:'....x.......x...',h:'xxx.xxx.xxx.xxx.',b:[0,null,null,0,null,null,0,null,0,null,null,0,null,null,10,null],ch:[[0,7],[0,7],[3,10],[-2,5]],ld:'pluck'},
+ {n:'Midnight Ferry',g:'Deep',bpm:122,root:46,c:'#3fc1b0',k:'x...x...x...x...',s:'....x.......x..x',h:'..x...x...x...x.',b:[0,null,null,null,12,null,null,0,null,null,7,null,null,10,null,null],ch:[[0,3,7,10],[-4,0,3,7],[-7,-3,0,3],[-2,2,5,9]],ld:'pad'},
+ {n:'Copper Sun',g:'Electro',bpm:128,root:52,c:'#f2a33a',k:'x..x..x...x.x...',s:'....x.......x...',h:'x.x.x.x.x.x.x.x.',b:[0,0,null,0,12,null,0,null,0,0,null,10,null,7,null,5],ch:[[0,4,7],[5,9,12],[3,7,10],[-2,2,5]],ld:'pluck'},
+ {n:'Low Tide',g:'Dub',bpm:120,root:41,c:'#7fd1e8',k:'x.......x.......',s:'....x.......x...',h:'..x...x...x..xx.',b:[0,null,null,null,null,null,7,null,null,null,5,null,3,null,null,null],ch:[[0,3,7],[0,3,7],[-2,2,5],[-4,0,3]],ld:'stab'},
+ {n:'Glass Ribbon',g:'Progressive',bpm:125,root:58,c:'#c7e36b',k:'x...x...x...x...',s:'....x.......x...',h:'.xx..xx..xx..xx.',b:[0,null,12,null,0,null,12,null,-2,null,10,null,-4,null,8,null],ch:[[0,3,7,12],[-2,2,5,10],[-4,0,3,8],[-5,-1,2,7]],ld:'arp'},
+];
+const $=id=>document.getElementById(id);
+let ctx,master,comp,analyser,noise,meterBuf;
+const decks=[0,1].map(i=>({i,name:'AB'[i],track:i,playing:false,pitch:0,bend:0,step:0,next:0,angle:0,vol:0.85,low:0,mid:0,high:0,filt:0,echo:false,n:{}}));
+let xf=0.5,mvol=0.8;
+const restore=window.claude?.hot?.data;
+if(restore&&restore.decks){restore.decks.forEach((d,i)=>Object.assign(decks[i],d));xf=restore.xf??xf;mvol=restore.mvol??mvol}
+window.claude?.hot?.snapshot?.(()=>({decks:decks.map(d=>({track:d.track,pitch:d.pitch,vol:d.vol,low:d.low,mid:d.mid,high:d.high,filt:d.filt,echo:d.echo})),xf,mvol}));
+
+function bpmOf(d){return TRACKS[d.track].bpm*(1+d.pitch/100)+d.bend}
+
+/* ---------- audio graph ---------- */
+function initAudio(){
+  if(ctx)return ctx.resume();
+  ctx=new (window.AudioContext||window.webkitAudioContext)();
+  comp=ctx.createDynamicsCompressor();comp.threshold.value=-12;comp.ratio.value=4;
+  master=ctx.createGain();master.gain.value=mvol;
+  analyser=ctx.createAnalyser();analyser.fftSize=1024;meterBuf=new Float32Array(analyser.fftSize);
+  master.connect(comp);comp.connect(analyser);analyser.connect(ctx.destination);
+  noise=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate);
+  const nd=noise.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
+  decks.forEach(d=>{
+    const n=d.n;
+    n.in=ctx.createGain();n.in.gain.value=0.7;
+    n.low=ctx.createBiquadFilter();n.low.type='lowshelf';n.low.frequency.value=220;
+    n.mid=ctx.createBiquadFilter();n.mid.type='peaking';n.mid.frequency.value=1200;n.mid.Q.value=0.8;
+    n.high=ctx.createBiquadFilter();n.high.type='highshelf';n.high.frequency.value=3500;
+    n.lp=ctx.createBiquadFilter();n.lp.type='lowpass';n.lp.Q.value=4;
+    n.hp=ctx.createBiquadFilter();n.hp.type='highpass';n.hp.Q.value=4;
+    n.fader=ctx.createGain();n.x=ctx.createGain();
+    n.send=ctx.createGain();n.send.gain.value=0;
+    n.delay=ctx.createDelay(2);n.fb=ctx.createGain();n.fb.gain.value=0.45;
+    n.in.connect(n.low);n.low.connect(n.mid);n.mid.connect(n.high);n.high.connect(n.lp);n.lp.connect(n.hp);n.hp.connect(n.fader);n.fader.connect(n.x);n.x.connect(master);
+    n.fader.connect(n.send);n.send.connect(n.delay);n.delay.connect(n.fb);n.fb.connect(n.delay);n.delay.connect(n.x);
+    applyDeck(d);
+  });
+  applyX();
+  setInterval(tick,25);
+}
+function applyDeck(d){
+  if(!ctx)return;const n=d.n,t=ctx.currentTime;
+  n.low.gain.setTargetAtTime(d.low,t,0.02);n.mid.gain.setTargetAtTime(d.mid,t,0.02);n.high.gain.setTargetAtTime(d.high,t,0.02);
+  const f=d.filt;
+  n.lp.frequency.setTargetAtTime(f<0?20000*Math.pow(150/20000,-f):20000,t,0.03);
+  n.hp.frequency.setTargetAtTime(f>0?20*Math.pow(6000/20,f):20,t,0.03);
+  n.fader.gain.setTargetAtTime(d.vol*d.vol,t,0.02);
+  n.send.gain.setTargetAtTime(d.echo?0.5:0,t,0.05);
+  n.delay.delayTime.setTargetAtTime(60/bpmOf(d)*0.75,t,0.05);
+}
+function applyX(){
+  if(!ctx)return;const t=ctx.currentTime;
+  decks[0].n.x.gain.setTargetAtTime(Math.cos(xf*Math.PI/2),t,0.01);
+  decks[1].n.x.gain.setTargetAtTime(Math.cos((1-xf)*Math.PI/2),t,0.01);
+  master.gain.setTargetAtTime(mvol,t,0.02);
+}
+
+/* ---------- instruments ---------- */
+const hz=(root,semi)=>root*Math.pow(2,semi/12);
+function env(g,t,a,peak,dec){g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+a);g.gain.exponentialRampToValueAtTime(0.0001,t+a+dec)}
+function kick(out,t){const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.setValueAtTime(160,t);o.frequency.exponentialRampToValueAtTime(42,t+0.12);env(g,t,0.002,1,0.38);o.connect(g);g.connect(out);o.start(t);o.stop(t+0.45)}
+function noiseHit(out,t,type,freq,peak,dec,q=1){const s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();s.buffer=noise;f.type=type;f.frequency.value=freq;f.Q.value=q;env(g,t,0.001,peak,dec);s.connect(f);f.connect(g);g.connect(out);s.start(t,Math.random()*0.5);s.stop(t+dec+0.05)}
+function snare(out,t){noiseHit(out,t,'bandpass',1800,0.55,0.18,0.9);const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=190;env(g,t,0.001,0.3,0.08);o.connect(g);g.connect(out);o.start(t);o.stop(t+0.12)}
+function hat(out,t,open){noiseHit(out,t,'highpass',7500,open?0.18:0.14,open?0.2:0.045)}
+function bass(out,t,f,dur){const o=ctx.createOscillator(),fl=ctx.createBiquadFilter(),g=ctx.createGain();o.type='sawtooth';o.frequency.value=f;fl.type='lowpass';fl.Q.value=6;fl.frequency.setValueAtTime(900,t);fl.frequency.exponentialRampToValueAtTime(180,t+dur);env(g,t,0.004,0.42,dur);o.connect(fl);fl.connect(g);g.connect(out);o.start(t);o.stop(t+dur+0.05)}
+function voice(out,t,f,dur,type,peak,cut){const o=ctx.createOscillator(),fl=ctx.createBiquadFilter(),g=ctx.createGain();o.type=type;o.frequency.value=f;o.detune.value=(Math.random()-0.5)*14;fl.type='lowpass';fl.frequency.setValueAtTime(cut,t);fl.frequency.exponentialRampToValueAtTime(Math.max(300,cut/5),t+dur);env(g,t,type==='triangle'&&dur>1?0.25:0.005,peak,dur);o.connect(fl);fl.connect(g);g.connect(out);o.start(t);o.stop(t+dur+0.3)}
+
+function playStep(d,step,t){
+  const tr=TRACKS[d.track],out=d.n.in,s=step%16,bar=Math.floor(step/16)%4,beat=60/bpmOf(d),six=beat/4;
+  if(tr.k[s]==='x')kick(out,t);
+  if(tr.s[s]==='x')snare(out,t);
+  if(tr.h[s]==='x')hat(out,t,s%4===2);
+  const b=tr.b[s];if(b!=null)bass(out,t,hz(tr.root,b+tr.ch[bar][0]),six*1.6);
+  const ch=tr.ch[bar];
+  if(tr.ld==='stab'&&(s===3||s===10))ch.forEach(n=>voice(out,t,hz(tr.root*4,n),six*1.5,'sawtooth',0.07,3200));
+  if(tr.ld==='pluck'&&s%3===0)voice(out,t,hz(tr.root*8,ch[(s/3|0)%ch.length]),six*1.2,'square',0.05,2600);
+  if(tr.ld==='pad'&&s===0)ch.forEach(n=>voice(out,t,hz(tr.root*4,n),beat*3.8,'triangle',0.06,1800));
+  if(tr.ld==='arp'&&s%2===0)voice(out,t,hz(tr.root*4,ch[(s/2)%ch.length]+(s>7?12:0)),six*1.4,'sawtooth',0.05,3800);
+}
+
+/* ---------- scheduler ---------- */
+function tick(){
+  const ahead=ctx.currentTime+0.12;
+  decks.forEach(d=>{
+    if(!d.playing)return;
+    while(d.next<ahead){playStep(d,d.step,d.next);d.uiStep=d.step;d.next+=60/bpmOf(d)/4;d.step++}
+  });
+}
+function togglePlay(d){
+  initAudio();
+  if(d.playing){d.playing=false;render();return}
+  const o=decks[1-d.i];
+  if(o.playing){d.step=o.step;d.next=o.next}else{d.step=0;d.next=ctx.currentTime+0.06}
+  d.playing=true;render();
+}
+function cue(d){initAudio();d.step=0;d.next=ctx.currentTime+0.05;if(!d.playing){d.playing=true}render()}
+function sync(d){
+  const o=decks[1-d.i];
+  d.pitch=Math.max(-12,Math.min(12,(bpmOf(o)/TRACKS[d.track].bpm-1)*100));
+  if(o.playing&&d.playing){d.step=o.step;d.next=o.next}
+  applyDeck(d);render();
+}
+
+/* ---------- pads ---------- */
+const PADS=[
+ {n:'Airhorn',d:'The classic blast',f(t){[0,0.18,0.36].forEach((o,i)=>{[0,4,7].forEach(n=>{const os=ctx.createOscillator(),g=ctx.createGain(),lf=ctx.createOscillator(),lg=ctx.createGain();os.type='sawtooth';os.frequency.value=hz(440,n);lf.frequency.value=7;lg.gain.value=8;lf.connect(lg);lg.connect(os.frequency);env(g,t+o,0.01,0.06,i===2?0.6:0.15);os.connect(g);g.connect(master);os.start(t+o);lf.start(t+o);os.stop(t+o+0.8);lf.stop(t+o+0.8)})})}},
+ {n:'Riser',d:'Four-second build',f(t){const s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();s.buffer=noise;s.loop=true;f.type='bandpass';f.Q.value=3;f.frequency.setValueAtTime(300,t);f.frequency.exponentialRampToValueAtTime(9000,t+4);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.4,t+3.9);g.gain.exponentialRampToValueAtTime(0.0001,t+4.1);s.connect(f);f.connect(g);g.connect(master);s.start(t);s.stop(t+4.2)}},
+ {n:'Drop',d:'Sub boom',f(t){const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.setValueAtTime(120,t);o.frequency.exponentialRampToValueAtTime(30,t+1.2);env(g,t,0.005,0.9,1.6);o.connect(g);g.connect(master);o.start(t);o.stop(t+1.8);noiseHit(master,t,'lowpass',900,0.4,0.5)}},
+ {n:'Scratch',d:'Baby scratch',f(t){[0,0.12,0.2,0.32].forEach((o,i)=>{const s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();s.buffer=noise;s.playbackRate.setValueAtTime(i%2?1.6:0.6,t+o);s.playbackRate.linearRampToValueAtTime(i%2?0.5:1.8,t+o+0.1);f.type='bandpass';f.Q.value=5;f.frequency.setValueAtTime(i%2?2400:800,t+o);f.frequency.linearRampToValueAtTime(i%2?700:2600,t+o+0.1);env(g,t+o,0.005,0.5,0.1);s.connect(f);f.connect(g);g.connect(master);s.start(t+o);s.stop(t+o+0.13)})}},
+];
+function hitPad(i){initAudio();PADS[i].f(ctx.currentTime+0.01);const b=$('pads').children[i];b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),180)}
+
+/* ---------- UI ---------- */
+function deckHTML(d){
+  return `<div class="top"><b>${d.name}</b><div class="meta" id="g${d.i}"></div></div>
+  <div class="title" id="t${d.i}"></div>
+  <div class="platter" id="p${d.i}" aria-label="Deck ${d.name} platter, drag to bend tempo"><div class="vinyl" id="v${d.i}"><div class="label" id="l${d.i}"></div><div class="mark"></div></div></div>
+  <div class="steps" id="s${d.i}">${'<i></i>'.repeat(16)}</div>
+  <div class="row"><button id="play${d.i}">Play</button><button id="cue${d.i}">Cue</button><button id="sync${d.i}">Sync</button><button id="echo${d.i}">Echo</button></div>
+  <div class="pitch"><label for="pi${d.i}">Tempo</label><input type="range" id="pi${d.i}" min="-12" max="12" step="0.05"><span class="bpm" id="bpm${d.i}"></span></div>`;
+}
+function chanHTML(d){
+  const k=(id,lab,min,max,st)=>`<label for="${id}${d.i}">${lab}<input type="range" id="${id}${d.i}" min="${min}" max="${max}" step="${st}"></label>`;
+  return `<div class="ch"><h3>${d.name}</h3>${k('hi','High',-26,6,0.5)}${k('md','Mid',-26,6,0.5)}${k('lo','Low',-26,6,0.5)}${k('fl','Filter',-1,1,0.01)}<input class="vol" type="range" id="vo${d.i}" min="0" max="1" step="0.01" aria-label="Deck ${d.name} volume"></div>`;
+}
+$('deckA').innerHTML=deckHTML(decks[0]);$('deckB').innerHTML=deckHTML(decks[1]);
+$('chans').innerHTML=decks.map(chanHTML).join('');
+$('pads').innerHTML=PADS.map((p,i)=>`<button data-i="${i}">${p.n}<small>${p.d} · key ${i+1}</small></button>`).join('');
+$('crate').innerHTML=TRACKS.map((t,i)=>`<div class="track"><i class="dot" style="background:${t.c}"></i><div><b>${t.n}</b> <span>${t.g} · ${t.bpm} BPM</span></div><button data-l="0" data-t="${i}">Load A</button><button data-l="1" data-t="${i}">Load B</button></div>`).join('');
+
+function render(){
+  decks.forEach(d=>{
+    const t=TRACKS[d.track],i=d.i;
+    $('t'+i).textContent=t.n;$('g'+i).textContent=t.g+' · '+t.bpm+' BPM original';
+    const l=$('l'+i);l.textContent=t.n;l.style.background=t.c;
+    $('bpm'+i).textContent=bpmOf(d).toFixed(1);
+    $('play'+i).textContent=d.playing?'Pause':'Play';$('play'+i).classList.toggle('on',d.playing);
+    $('echo'+i).classList.toggle('on',d.echo);
+    $('pi'+i).value=d.pitch;$('hi'+i).value=d.high;$('md'+i).value=d.mid;$('lo'+i).value=d.low;$('fl'+i).value=d.filt;$('vo'+i).value=d.vol;
+  });
+  $('xfade').value=xf;$('master').value=mvol;
+}
+decks.forEach(d=>{
+  const i=d.i;
+  $('play'+i).onclick=()=>togglePlay(d);
+  $('cue'+i).onclick=()=>cue(d);
+  $('sync'+i).onclick=()=>sync(d);
+  $('echo'+i).onclick=()=>{d.echo=!d.echo;applyDeck(d);render()};
+  const bind=(id,key)=>$(id+i).addEventListener('input',e=>{d[key]=+e.target.value;applyDeck(d);if(key==='pitch')$('bpm'+i).textContent=bpmOf(d).toFixed(1)});
+  bind('pi','pitch');bind('hi','high');bind('md','mid');bind('lo','low');bind('fl','filt');bind('vo','vol');
+  $('fl'+i).addEventListener('dblclick',()=>{d.filt=0;applyDeck(d);render()});
+  const p=$('p'+i);let last=null;
+  const ang=e=>{const r=p.getBoundingClientRect();return Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2)};
+  p.addEventListener('pointerdown',e=>{p.setPointerCapture(e.pointerId);last=ang(e);p.style.cursor='grabbing'});
+  p.addEventListener('pointermove',e=>{if(last==null)return;let a=ang(e),da=a-last;if(da>Math.PI)da-=2*Math.PI;if(da<-Math.PI)da+=2*Math.PI;last=a;d.bend=Math.max(-12,Math.min(12,da*60));d.angle+=da*180/Math.PI});
+  const up=()=>{last=null;d.bend=0;p.style.cursor=''};
+  p.addEventListener('pointerup',up);p.addEventListener('pointercancel',up);
+});
+$('xfade').addEventListener('input',e=>{xf=+e.target.value;applyX()});
+$('master').addEventListener('input',e=>{mvol=+e.target.value;applyX()});
+$('pads').addEventListener('click',e=>{const b=e.target.closest('button');if(b)hitPad(+b.dataset.i)});
+$('crate').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=decks[+b.dataset.l];d.track=+b.dataset.t;d.pitch=0;applyDeck(d);render()});
+$('start').onclick=()=>{initAudio();xf=0;applyX();if(!decks[0].playing)togglePlay(decks[0]);$('start').textContent='Set is live';render()};
+addEventListener('keydown',e=>{
+  if(e.target.matches('input')&&e.key.startsWith('Arrow'))return;
+  const k=e.key.toLowerCase();
+  if(k==='a')togglePlay(decks[0]);else if(k==='l')togglePlay(decks[1]);
+  else if('1234'.includes(k)&&k)hitPad(+k-1);
+  else if(e.key==='ArrowLeft'){xf=Math.max(0,xf-0.05);applyX();render()}
+  else if(e.key==='ArrowRight'){xf=Math.min(1,xf+0.05);applyX();render()}
+});
+
+const still=matchMedia('(prefers-reduced-motion: reduce)');
+let prev=performance.now();
+function frame(now){
+  const dt=(now-prev)/1000;prev=now;
+  decks.forEach(d=>{
+    if(d.playing)d.angle+=dt*200*bpmOf(d)/124;
+    if(!still.matches)$('v'+d.i).style.transform=`rotate(${d.angle%360}deg)`;
+    if(ctx&&d.playing&&d.uiStep!=null){const s=d.uiStep%16,c=$('s'+d.i).children;for(let j=0;j<16;j++)c[j].classList.toggle('now',j===s)}
+    if(d.bend)$('bpm'+d.i).textContent=bpmOf(d).toFixed(1);
+  });
+  if(analyser){analyser.getFloatTimeDomainData(meterBuf);let m=0;for(const v of meterBuf)m=Math.max(m,Math.abs(v));$('meter').style.width=Math.min(100,m*110)+'%'}
+  requestAnimationFrame(frame);
+}
+render();requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
