@@ -66,6 +66,13 @@ h2{font:800 24px/1.1 Archivo,sans-serif;margin:30px 0 12px}
 .pick{display:inline-grid;place-items:center;min-height:44px;padding:0 18px;border-radius:10px;background:var(--acc);color:#1a0c08;font-weight:800;cursor:pointer}
 .row.auto{margin:12px 0}.row.auto button{flex:0 1 auto}
 .track.now{border-color:var(--acc)}
+.sl{font:800 18px Archivo,sans-serif;margin:22px 0 10px}
+.setlist{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;counter-reset:s}
+.setlist li{counter-increment:s}
+.setlist a{display:flex;gap:10px;align-items:center;min-height:52px;padding:8px 14px;border-radius:12px;background:var(--panel);border:1px solid var(--line);color:var(--ink);text-decoration:none}
+.setlist a::before{content:counter(s);font-weight:800;color:var(--acc)}
+.setlist a:hover{border-color:var(--acc)}
+.setlist span{color:var(--dim);font-size:14px}
 .track .x{padding:0 10px}
 #list .track{grid-template-columns:16px minmax(0,1fr) auto auto auto auto}
 #list .track b{overflow-wrap:anywhere}
@@ -103,6 +110,9 @@ kbd{font:600 12px Archivo Narrow,sans-serif;border:1px solid var(--line);border-
   <div class="drop" id="drop"><label class="pick" tabindex="0">Add songs<input type="file" id="files" accept="audio/*,.mp3,.m4a,.wav" multiple hidden></label><span>or drop audio files here</span></div>
   <div class="row auto"><button id="auto">Start auto mix</button><button id="next">Mix to next now</button></div>
   <div class="crate" id="list"></div>
+  <h3 class="sl">Tonight's setlist</h3>
+  <ol class="setlist"><li><a href="https://www.youtube.com/results?search_query=Sharma+Boy+Caga+Dhigo" target="_blank" rel="noopener"><b>Caga Dhigo</b> <span>Sharma Boy</span></a></li><li><a href="https://www.youtube.com/results?search_query=Sharma+Boy+Deesha+Dheela" target="_blank" rel="noopener"><b>Deesha Dheela</b> <span>Sharma Boy</span></a></li><li><a href="https://www.youtube.com/results?search_query=Ilkacase+Qays+Iskiifo" target="_blank" rel="noopener"><b>Iskiifo</b> <span>Ilkacase Qays</span></a></li><li><a href="https://www.youtube.com/results?search_query=Ilkacase+Qays+State+of+Abdi+Kumade" target="_blank" rel="noopener"><b>State of Abdi Kumade</b> <span>Ilkacase Qays</span></a></li><li><a href="https://www.youtube.com/results?search_query=Isma+IP+Somali+Queen" target="_blank" rel="noopener"><b>Somali Queen</b> <span>Isma IP</span></a></li><li><a href="https://www.youtube.com/results?search_query=Isma+IP+Hobaley" target="_blank" rel="noopener"><b>Hobaley</b> <span>Isma IP</span></a></li></ol>
+  <p class="note">Each song opens on YouTube. Add your own audio files of them above, in this order.</p>
 
   <h2>Pads</h2>
   <div class="pads" id="pads"></div>
