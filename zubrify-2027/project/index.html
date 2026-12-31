@@ -1,0 +1,420 @@
+<!doctype html>
+<html
+  lang="en"
+  data-composition-variables='[{"id":"greet","type":"string","label":"Greeting","default":"Happy New Year"},{"id":"year","type":"string","label":"Year","default":"2027"},{"id":"tagline","type":"string","label":"Tagline","default":"Technology for growth across Kenya and Somalia."},{"id":"site","type":"string","label":"Website","default":"zubrify.com"},{"id":"violet","type":"color","label":"Brand violet","default":"#7132FF"}]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script type="importmap">
+      { "imports": { "three": "./lib/three.module.js" } }
+    </script>
+    <style>
+      @font-face { font-family: "Outfit"; src: url("assets/fonts/outfit.woff2") format("woff2"); font-weight: 100 900; }
+      @font-face { font-family: "Newsreader"; src: url("assets/fonts/newsreader-italic.woff2") format("woff2"); font-weight: 200 800; font-style: italic; }
+      :root { --bg: #06040c; --ink: #f6f3ff; --soft: #c6bfd8; --violet: #7132ff; --lilac: #c3adff; --pink: #ff9ad6; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+      #root { position: relative; width: 1080px; height: 1920px; font-family: "Outfit", sans-serif; color: var(--ink); }
+      #stage { position: absolute; inset: 0; }
+      #stage canvas { width: 1080px; height: 1920px; display: block; }
+      #card { position: absolute; inset: 0; z-index: 5; }
+      #card .bg { position: absolute; inset: 0; background: radial-gradient(70% 38% at 50% 46%, #2a1666 0%, #120a2a 45%, var(--bg) 80%); }
+      #card .wrap { position: absolute; left: 0; right: 0; top: 700px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+      #mark { width: 220px; height: 218px; filter: drop-shadow(0 30px 80px rgba(113, 50, 255, 0.55)); }
+      #word { margin-top: 54px; width: 470px; height: 138px; }
+      #greet { margin-top: 84px; font-weight: 300; font-size: 76px; line-height: 1.04; letter-spacing: -0.025em; }
+      #greet i { font-family: "Newsreader", serif; font-style: italic; font-weight: 300; letter-spacing: -0.035em; color: var(--lilac); }
+      #rule { margin-top: 44px; width: 120px; height: 2px; background: linear-gradient(90deg, var(--violet), var(--pink)); transform-origin: 50% 50%; }
+      #tag { margin-top: 40px; color: var(--soft); font-weight: 300; font-size: 34px; line-height: 1.4; max-width: 760px; }
+      #site { margin-top: 26px; color: var(--ink); font-weight: 400; font-size: 30px; letter-spacing: 0.08em; }
+      #fade { position: absolute; inset: 0; background: var(--bg); opacity: 0; z-index: 4; }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="18"
+      data-width="1080"
+      data-height="1920"
+    >
+      <div id="stage" class="clip" data-start="0" data-duration="15" data-track-index="0" data-track-kind="graphics"></div>
+      <div id="fadeclip" class="clip" data-start="13.6" data-duration="1.6" data-track-index="1" data-track-kind="graphics" style="position:absolute;inset:0;z-index:4">
+        <div id="fade"></div>
+      </div>
+      <div id="card" class="clip" data-start="14.6" data-duration="3.4" data-track-index="0" data-track-kind="graphics">
+        <div class="bg"></div>
+        <div class="wrap">
+          <svg id="mark" viewBox="100 104 800 791" aria-hidden="true"><rect x="100" y="105" width="800" height="790" rx="112" fill="var(--violet)"/><path fill="#fff" d="M 296.1 283.0 C 293.7 284.3, 290.6 287.0, 289.1 289.3 L 286.5 293.3 286.2 364.4 C 285.9 442.2, 285.7 440.5, 291.7 446.2 C 297.9 452.2, 293.2 452, 411.6 452 C 529.0 452, 523.6 452.2, 527.4 446.7 C 529.7 443.4, 529.3 440.4, 525.3 430.0 C 492.2 344.5, 407.8 284.5, 316.5 281.3 C 301.3 280.8, 300.2 280.9, 296.1 283.0 M 554.1 283.1 C 551.2 284.5, 548.7 286.9, 546.8 289.8 L 544 294.3 544 406.0 C 544 517.0, 544.0 517.7, 546.0 520.3 C 549.5 524.7, 553.8 524.8, 564.8 520.4 C 650.1 486.8, 707.3 408.0, 713.9 315 C 715.3 294.7, 713.1 287.6, 703.7 283.1 C 696.7 279.7, 560.9 279.7, 554.1 283.1 M 432.5 470.8 C 345.7 508.4, 291.7 584.1, 286.1 675.9 C 284.9 695.6, 286.6 701.3, 295.4 706.5 L 299.6 709 370.8 709 C 448.7 709, 444.7 709.2, 451.2 703.1 C 457.1 697.6, 457 700.5, 457 583.2 C 457 465.7, 457.2 470.7, 451.1 467.5 C 446.6 465.2, 444.6 465.6, 432.5 470.8 M 478.2 539.1 C 470.9 541.2, 469.6 547.0, 474.0 558.5 C 503.7 635.7, 573.8 692.6, 656 706.3 C 682.5 710.7, 700.0 710.4, 706.8 705.2 C 714.3 699.6, 714.0 702.7, 713.7 622.6 L 713.5 551.1 710.5 546.9 C 704.0 537.7, 714.2 538.5, 590.5 538.3 C 523.3 538.2, 480.2 538.5, 478.2 539.1"/></svg>
+          <svg id="word" viewBox="1036 290 1500 440" role="img" aria-label="Zubrify"><path fill="#f6f3ff" fill-rule="evenodd" d="M 2034 297.9 C 2000.0 308.3, 2007.3 359.8, 2042.7 359.3 C 2071.7 358.8, 2084.6 324.1, 2063.0 304.7 C 2055.4 297.9, 2043.3 295.0, 2034 297.9 M 2226.5 299.6 C 2170.5 304.4, 2136.3 335.3, 2128.9 387.7 L 2127.7 396 2115.8 396 L 2104 396 2104 421.5 L 2104 447 2115.5 447 L 2127 447 2127 538.5 L 2127 630 2155.5 630 L 2184 630 2184 538.5 L 2184 447 2211 447 L 2238 447 2238 421.5 L 2238 396 2211.5 396 L 2185 396 2185 393.7 C 2185 385.1, 2191.8 370.2, 2198.7 363.8 C 2206.4 356.7, 2222.9 351.0, 2235.7 350.9 C 2238.3 350.9, 2241.5 350.7, 2242.7 350.3 L 2245 349.7 2245 324.3 L 2245 299 2237.7 299.1 C 2233.7 299.2, 2228.7 299.4, 2226.5 299.6 M 1043 329 L 1043 356 1120.4 356 L 1197.9 356 1184.6 376.2 C 1177.3 387.3, 1142.4 440.2, 1107.1 493.7 L 1043 590.9 1043 610.4 L 1043 630 1158 630 L 1273 630 1273 603.0 L 1273 576.0 1196.2 575.7 L 1119.4 575.5 1196.1 459 L 1272.9 342.5 1272.9 322.2 L 1273 302 1158 302 L 1043 302 1043 329 M 1576.0 412.7 C 1576.0 487.3, 1576.3 526.4, 1577.1 532.5 C 1585.2 599.0, 1644.4 641.8, 1716 633.0 C 1778.2 625.4, 1818.2 578.6, 1818.2 513.5 C 1818.2 468.9, 1800.8 433.3, 1768.6 411.6 C 1728.5 384.6, 1668.3 385.5, 1637.2 413.4 L 1632 418.1 1632 360.0 L 1632 302 1604 302 L 1576 302 1576.0 412.7 M 1958.3 392.0 C 1911.2 396.7, 1879.4 417.5, 1865.8 452.5 C 1858.5 471.3, 1858.6 469.9, 1858.2 554.2 L 1857.9 630 1886.4 630 L 1915 630 1915 558.8 C 1915 480.3, 1914.9 480.6, 1921.2 468.6 C 1928.3 455.1, 1948.0 444, 1964.5 444 C 1966.8 444, 1970.1 443.7, 1971.8 443.3 L 1975.0 442.7 1974.7 417.1 L 1974.5 391.5 1970.5 391.3 C 1968.3 391.2, 1962.8 391.5, 1958.3 392.0 M 1313 469.3 C 1313 550.5, 1313.1 552.4, 1319.3 569.0 C 1336.0 613.5, 1379.6 638.5, 1432.5 633.9 C 1478.2 629.9, 1512.5 603.0, 1524.4 561.7 C 1528.6 546.9, 1529 540.2, 1529 466.2 L 1529 396 1500.5 396 L 1472 396 1471.9 468.7 C 1471.9 547.9, 1471.9 548.8, 1466.3 559.1 C 1450.8 587.4, 1397.0 589.9, 1377.9 563.1 C 1369.7 551.7, 1370 554.4, 1370 470.3 L 1370 396 1341.5 396 L 1313 396 1313 469.3 M 2015 513 L 2015 630 2043 630 L 2071 630 2071 513 L 2071 396 2043 396 L 2015 396 2015 513 M 2272 396.8 C 2272 397.3, 2290.2 449.1, 2312.4 512.0 C 2334.7 574.9, 2353.4 629.1, 2354.0 632.4 C 2358.8 658.4, 2336.8 690.7, 2312.3 693.7 L 2306.5 694.5 2306.2 720.4 L 2305.9 746.3 2316.7 745.7 C 2352.5 743.7, 2376.9 726.1, 2395.5 688.9 C 2402.5 675.0, 2399.1 684.3, 2456.3 522.5 C 2480.2 454.8, 2500.1 398.7, 2500.5 397.7 C 2501.1 396.1, 2499.4 396, 2471.8 396 L 2442.4 396 2415.0 475.2 C 2400.0 518.8, 2387.3 555.1, 2386.9 555.8 C 2386.1 557.4, 2386.8 559.1, 2354.3 465.2 L 2330.5 396.0 2301.2 396.0 C 2285.1 396.0, 2272 396.3, 2272 396.8 M 1679.8 445.5 C 1653.8 450.6, 1636.3 472.0, 1633.0 502.5 C 1627.9 549.6, 1653.5 581.8, 1696.1 581.9 C 1737.5 582.0, 1761.4 556.8, 1761.4 513 C 1761.4 463.7, 1727.8 435.9, 1679.8 445.5"/></svg>
+          <h1 id="greet"><span data-var-text="greet">Happy New Year</span> <i data-var-text="year">2027</i></h1>
+          <div id="rule"></div>
+          <p id="tag" data-var-text="tagline">Technology for growth across Kenya and Somalia.</p>
+          <p id="site" data-var-text="site">zubrify.com</p>
+        </div>
+      </div>
+      <audio id="music" src="assets/score.m4a" data-start="0" data-duration="18" data-track-index="5" data-volume="1"></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#fade", { opacity: 0 }, { opacity: 1, duration: 1.0, ease: "power2.in" }, 13.6);
+      tl.fromTo("#card .bg", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.out" }, 14.6);
+      tl.fromTo("#mark", { scale: 0.55, rotation: -90, opacity: 0 }, { scale: 1, rotation: 0, opacity: 1, duration: 0.9, ease: "back.out(1.5)" }, 14.8);
+      tl.fromTo("#word", { y: 30, opacity: 0, filter: "blur(10px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.7, ease: "power3.out" }, 15.15);
+      tl.fromTo("#greet", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: "power2.out" }, 15.5);
+      tl.fromTo("#rule", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power3.inOut" }, 15.8);
+      tl.fromTo("#tag", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power2.out" }, 16.0);
+      tl.fromTo("#site", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.out" }, 16.3);
+      tl.to("#mark", { scale: 1.04, duration: 2.2, ease: "none" }, 15.7);
+      window.__timelines["main"] = tl;
+    </script>
+
+    <script type="module">
+      import * as THREE from "three";
+      import { RoomEnvironment } from "./lib/RoomEnvironment.js";
+
+      const W = 1080, H = 1920;
+      const host = document.getElementById("stage");
+      const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+      renderer.setPixelRatio(1);
+      renderer.setSize(W, H, false);
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.0;
+      host.appendChild(renderer.domElement);
+
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x06040c);
+      scene.fog = new THREE.Fog(0x06040c, 6.5, 13);
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+      scene.environment = envTex;
+      scene.environmentIntensity = 0.55;
+
+      const camera = new THREE.PerspectiveCamera(32, W / H, 0.02, 60);
+
+      // ---------- materials ----------
+      const alu = new THREE.MeshStandardMaterial({ color: 0xd9dde2, metalness: 1.0, roughness: 0.32 });
+      const steel = new THREE.MeshStandardMaterial({ color: 0xc4c8cc, metalness: 1.0, roughness: 0.28 });
+      const black = new THREE.MeshStandardMaterial({ color: 0x15171a, metalness: 0.3, roughness: 0.55 });
+      const accent = new THREE.MeshStandardMaterial({ color: 0x7132ff, metalness: 0.1, roughness: 0.4, emissive: 0x3a12a0, emissiveIntensity: 0.7 });
+
+      // ---------- truss builder ----------
+      const unitCyl = new THREE.CylinderGeometry(1, 1, 1, 10, 1);
+      unitCyl.translate(0, 0.5, 0);
+      const tubes = []; // [ax,ay,az,bx,by,bz,r,group]
+      function tube(a, b, r, group) { tubes.push({ a: a.clone(), b: b.clone(), r, group }); }
+
+      // path: array of THREE.Vector2 centreline points (in digit units)
+      function trussAlong(pts, group, closed) {
+        const hw = 0.055, hd = 0.055, rc = 0.011, rl = 0.0055;
+        const P = closed ? pts.concat([pts[0]]) : pts;
+        // resample at even spacing
+        const dense = [];
+        for (let i = 0; i < P.length - 1; i++) {
+          const a = P[i], b = P[i + 1];
+          const n = Math.max(1, Math.ceil(a.distanceTo(b) / 0.02));
+          for (let k = 0; k < n; k++) dense.push(a.clone().lerp(b, k / n));
+        }
+        dense.push(P[P.length - 1].clone());
+        // cumulative length
+        const L = [0];
+        for (let i = 1; i < dense.length; i++) L.push(L[i - 1] + dense[i].distanceTo(dense[i - 1]));
+        const total = L[L.length - 1];
+        const step = 0.11;
+        const ns = Math.max(2, Math.round(total / step) + 1);
+        const stations = [];
+        let j = 0;
+        for (let s = 0; s < ns; s++) {
+          const d = (total * s) / (ns - 1);
+          while (j < L.length - 2 && L[j + 1] < d) j++;
+          const f = (d - L[j]) / Math.max(1e-6, L[j + 1] - L[j]);
+          const p = dense[j].clone().lerp(dense[j + 1], f);
+          const t = dense[Math.min(j + 1, dense.length - 1)].clone().sub(dense[j]).normalize();
+          const nrm = new THREE.Vector2(-t.y, t.x);
+          stations.push({ p, nrm });
+        }
+        const corner = (st, sx, sz) => new THREE.Vector3(st.p.x + st.nrm.x * hw * sx, st.p.y + st.nrm.y * hw * sx, hd * sz);
+        const C = [[1, 1], [-1, 1], [-1, -1], [1, -1]];
+        for (let s = 0; s < stations.length - 1; s++) {
+          const A = stations[s], B = stations[s + 1];
+          for (let c = 0; c < 4; c++) tube(corner(A, C[c][0], C[c][1]), corner(B, C[c][0], C[c][1]), rc, group);
+          // lacing: zigzag on each face
+          for (let c = 0; c < 4; c++) {
+            const c2 = (c + 1) % 4;
+            if (s % 2 === 0) tube(corner(A, C[c][0], C[c][1]), corner(B, C[c2][0], C[c2][1]), rl, group);
+            else tube(corner(A, C[c2][0], C[c2][1]), corner(B, C[c][0], C[c][1]), rl, group);
+          }
+        }
+        // end frames
+        for (const st of [stations[0], stations[stations.length - 1]]) {
+          for (let c = 0; c < 4; c++) tube(corner(st, C[c][0], C[c][1]), corner(st, C[(c + 1) % 4][0], C[(c + 1) % 4][1]), rl * 1.4, group);
+        }
+      }
+      const V2 = (x, y) => new THREE.Vector2(x, y);
+      function arc(cx, cy, rx, ry, a0, a1, n) {
+        const out = [];
+        for (let i = 0; i <= n; i++) {
+          const a = THREE.MathUtils.degToRad(a0 + ((a1 - a0) * i) / n);
+          out.push(V2(cx + Math.cos(a) * rx, cy + Math.sin(a) * ry));
+        }
+        return out;
+      }
+      // digits in a 0.62 x 1.0 box, origin bottom-left
+      const DIG = {
+        2: () => [[arc(0.31, 0.7, 0.25, 0.24, 165, -38, 22).concat([V2(0.06, 0.08)]), false], [[V2(0.03, 0.06), V2(0.62, 0.06)], false]],
+        0: () => [[arc(0.31, 0.5, 0.25, 0.43, 0, 360, 40).slice(0, -1), true]],
+        7: () => [[[V2(0.0, 0.92), V2(0.6, 0.92)], false], [[V2(0.58, 0.9), V2(0.2, 0.03)], false]],
+      };
+      // layout: 2x2, scale 1.0 unit per digit height
+      const S = 1.0;
+      const layout = [
+        { d: 2, x: -0.71, y: 1.42 },
+        { d: 0, x: 0.09, y: 1.42 },
+        { d: 2, x: -0.71, y: 0.18 },
+        { d: 7, x: 0.09, y: 0.18 },
+      ];
+      layout.forEach((L, gi) => DIG[L.d]().forEach(([pts, closed]) => trussAlong(pts, gi, closed)));
+
+      // instanced meshes per digit group so each can move
+      const groups = layout.map(() => new THREE.Group());
+      groups.forEach((g, i) => { g.position.set(layout[i].x, layout[i].y, 0); scene.add(g); });
+      const up = new THREE.Vector3(0, 1, 0), tmpQ = new THREE.Quaternion(), tmpM = new THREE.Matrix4();
+      layout.forEach((_, gi) => {
+        const list = tubes.filter((t) => t.group === gi);
+        const im = new THREE.InstancedMesh(unitCyl, alu, list.length);
+        list.forEach((t, k) => {
+          const dir = t.b.clone().sub(t.a);
+          const len = dir.length();
+          tmpQ.setFromUnitVectors(up, dir.normalize());
+          tmpM.compose(t.a, tmpQ, new THREE.Vector3(t.r, len, t.r));
+          im.setMatrixAt(k, tmpM);
+        });
+        groups[gi].add(im);
+      });
+
+      // ---------- chains ----------
+      const linkGeo = new THREE.TorusGeometry(0.018, 0.0055, 6, 14);
+      linkGeo.scale(1, 1.6, 1);
+      function chain(top, bottom, parent) {
+        const len = top.distanceTo(bottom);
+        const pitch = 0.042;
+        const n = Math.max(1, Math.floor(len / pitch));
+        const im = new THREE.InstancedMesh(linkGeo, steel, n);
+        for (let i = 0; i < n; i++) {
+          const p = top.clone().lerp(bottom, (i + 0.5) / n);
+          const q = new THREE.Quaternion().setFromAxisAngle(up, i % 2 ? Math.PI / 2 : 0);
+          im.setMatrixAt(i, tmpM.compose(p, q, new THREE.Vector3(1, 1, 1)));
+        }
+        (parent || scene).add(im);
+        return im;
+      }
+
+      // ---------- hoist ----------
+      function hoist() {
+        const g = new THREE.Group();
+        const body = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.13, 0.12), black);
+        g.add(body);
+        for (let i = 0; i < 7; i++) {
+          const fin = new THREE.Mesh(new THREE.BoxGeometry(0.008, 0.11, 0.13), black);
+          fin.position.set(0.085 + i * 0.014, 0.0, 0);
+          g.add(fin);
+        }
+        const plate = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.05, 0.004), accent);
+        plate.position.set(-0.03, 0.02, 0.0625);
+        g.add(plate);
+        const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.02, 16), accent);
+        cap.rotation.z = Math.PI / 2;
+        cap.position.set(0.19, 0, 0);
+        g.add(cap);
+        const bag = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.12, 0.08), black);
+        bag.position.set(-0.06, -0.15, 0);
+        g.add(bag);
+        const hook = new THREE.Mesh(new THREE.TorusGeometry(0.02, 0.006, 8, 16), steel);
+        hook.position.set(0, 0.1, 0);
+        g.add(hook);
+        return g;
+      }
+
+      // top beam
+      const beamY = 3.35;
+      const beamPts = [V2(-2.4, 0), V2(2.4, 0)];
+      const beamTubesStart = tubes.length;
+      trussAlong(beamPts, 99, false);
+      const beamList = tubes.slice(beamTubesStart);
+      const beam = new THREE.InstancedMesh(unitCyl, alu, beamList.length);
+      beamList.forEach((t, k) => {
+        const dir = t.b.clone().sub(t.a); const len = dir.length();
+        tmpQ.setFromUnitVectors(up, dir.normalize());
+        beam.setMatrixAt(k, tmpM.compose(t.a, tmpQ, new THREE.Vector3(t.r * 1.3, len, t.r * 1.3)));
+      });
+      beam.scale.set(1, 1.6, 1.6);
+      beam.position.set(0, beamY, 0);
+      scene.add(beam);
+
+      // hoists + chains for the top row; attachment x on each top digit
+      const attach = [
+        { g: 0, x: 0.16 }, { g: 0, x: 0.46 },
+        { g: 1, x: 0.16 }, { g: 1, x: 0.46 },
+      ];
+      const hoists = attach.map((a) => {
+        const h = hoist();
+        h.position.set(layout[a.g].x + a.x, beamY - 0.2, 0);
+        scene.add(h);
+        chain(new THREE.Vector3(layout[a.g].x + a.x, beamY - 0.02, 0), new THREE.Vector3(layout[a.g].x + a.x, beamY - 0.12, 0));
+        return h;
+      });
+      // dynamic chains (rebuilt per frame by scaling) hoist -> digit top
+      const hangGeo = linkGeo;
+      const maxLinks = 80;
+      const hangChains = attach.map(() => {
+        const im = new THREE.InstancedMesh(hangGeo, steel, maxLinks);
+        scene.add(im);
+        return im;
+      });
+      // bottom-row connectors (fixed relative to top digits)
+      const lowAttach = [{ g: 2, from: 0, x: 0.2 }, { g: 2, from: 0, x: 0.5 }, { g: 3, from: 1, x: 0.12 }, { g: 3, from: 1, x: 0.5 }];
+      const lowChains = lowAttach.map(() => { const im = new THREE.InstancedMesh(hangGeo, steel, 20); scene.add(im); return im; });
+      function layChain(im, top, bottom, max) {
+        const len = top.distanceTo(bottom);
+        const n = Math.min(max, Math.max(1, Math.floor(len / 0.042)));
+        for (let i = 0; i < max; i++) {
+          if (i < n) {
+            const p = top.clone().lerp(bottom, (i + 0.5) / n);
+            const q = new THREE.Quaternion().setFromAxisAngle(up, i % 2 ? Math.PI / 2 : 0);
+            im.setMatrixAt(i, tmpM.compose(p, q, new THREE.Vector3(1, 1, 1)));
+          } else im.setMatrixAt(i, tmpM.makeScale(0, 0, 0));
+        }
+        im.instanceMatrix.needsUpdate = true;
+      }
+
+      // ---------- set ----------
+      const floor = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.MeshStandardMaterial({ color: 0x0b0914, metalness: 0.35, roughness: 0.3 }));
+      floor.rotation.x = -Math.PI / 2;
+      floor.position.y = -0.7;
+      scene.add(floor);
+      const wall = new THREE.Mesh(new THREE.PlaneGeometry(30, 14), new THREE.MeshStandardMaterial({ color: 0x0e0a1a, roughness: 0.9 }));
+      wall.position.set(0, 4, -3.2);
+      scene.add(wall);
+      // road case
+      const rc = new THREE.Group();
+      const caseBody = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.42, 0.42), new THREE.MeshStandardMaterial({ color: 0x0d0e10, roughness: 0.5, metalness: 0.4 }));
+      rc.add(caseBody);
+      const edgeG = new THREE.BoxGeometry(0.64, 0.03, 0.44);
+      [-0.2, 0.2].forEach((y) => { const e = new THREE.Mesh(edgeG, steel); e.position.y = y; rc.add(e); });
+      rc.position.set(1.55, -0.49, -0.6);
+      rc.rotation.y = -0.35;
+      scene.add(rc);
+
+      // ---------- lights ----------
+      const amb = new THREE.HemisphereLight(0x9a8cc8, 0x06040c, 0.25);
+      scene.add(amb);
+      const key = new THREE.DirectionalLight(0xfff1dc, 1.6);
+      key.position.set(2.5, 5, 4);
+      scene.add(key);
+      const rim = new THREE.DirectionalLight(0xc3adff, 1.4);
+      rim.position.set(-3, 3, -2);
+      scene.add(rim);
+      const spots = [-1.1, 0.0, 1.1].map((x) => {
+        const s = new THREE.SpotLight(0xffffff, 0, 12, 0.42, 0.6, 1.2);
+        s.position.set(x, 5.4, 1.2);
+        s.target.position.set(x * 0.5, 0.8, 0);
+        scene.add(s); scene.add(s.target);
+        return s;
+      });
+      // soft beam cones
+      const coneMat = new THREE.ShaderMaterial({
+        transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
+        uniforms: { uI: { value: 0 } },
+        vertexShader: "varying float vY; varying vec3 vN; varying vec3 vV; void main(){ vY = uv.y; vec4 mv = modelViewMatrix*vec4(position,1.0); vN = normalize(normalMatrix*normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix*mv; }",
+        fragmentShader: "uniform float uI; varying float vY; varying vec3 vN; varying vec3 vV; void main(){ float f = pow(abs(dot(vN,vV)),1.6); float a = uI*f*pow(vY,1.4)*0.26; gl_FragColor = vec4(vec3(0.86,0.8,1.0)*a, a); }",
+      });
+      const cones = [-1.1, 0.0, 1.1].map((x) => {
+        const c = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 1.6, 6.2, 32, 1, true), coneMat);
+        c.position.set(x * 0.8, 2.6, -0.4);
+        c.rotation.z = x * 0.08;
+        scene.add(c);
+        return c;
+      });
+
+      // ---------- timeline helpers ----------
+      const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+      const ease = (x) => 1 - Math.pow(1 - clamp(x, 0, 1), 3);
+      const smooth = (x) => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
+      const lerp = (a, b, f) => a + (b - a) * f;
+      // descent: each top digit drops from high; bottom digits follow their parent
+      const drop = [
+        { t0: 1.2, t1: 6.8, h: 2.6 },
+        { t0: 1.5, t1: 7.2, h: 2.8 },
+      ];
+      function digitOffset(gi, t) {
+        const parent = gi < 2 ? gi : gi - 2;
+        const d = drop[parent];
+        const f = smooth((t - d.t0) / (d.t1 - d.t0));
+        const settle = t > d.t1 ? Math.sin((t - d.t1) * 4.2) * 0.012 * Math.exp(-(t - d.t1) * 1.3) : 0;
+        return -d.h * (1 - f) + settle;
+      }
+
+      // camera shots: [tStart, tEnd, fromPos, toPos, fromLook, toLook, fov]
+      const shots = [
+        [0.0, 2.6, [0.12, 3.3, 0.62], [0.02, 3.18, 0.5], [-0.25, 3.12, 0], [-0.25, 3.05, 0], 30],
+        [2.6, 4.9, [-0.25, 0.7, 1.6], [0.45, 1.35, 1.45], [0.4, 0.35, 0], [0.4, 1.2, 0], 34],
+        [4.9, 7.0, [0.55, 2.4, 0.55], [0.48, 2.85, 0.5], [0.32, 2.0, 0], [0.32, 2.35, 0], 34],
+        [7.0, 15.0, [0, 1.75, 8.6], [0, 1.65, 7.6], [0, 1.6, 0], [0, 1.55, 0], 32],
+      ];
+      function applyCamera(t) {
+        let s = shots[shots.length - 1];
+        for (const sh of shots) if (t >= sh[0] && t < sh[1]) { s = sh; break; }
+        const f = smooth((t - s[0]) / (s[1] - s[0]));
+        camera.position.set(lerp(s[2][0], s[3][0], f), lerp(s[2][1], s[3][1], f), lerp(s[2][2], s[3][2], f));
+        camera.lookAt(lerp(s[4][0], s[5][0], f), lerp(s[4][1], s[5][1], f), lerp(s[4][2], s[5][2], f));
+        camera.fov = s[6];
+        camera.updateProjectionMatrix();
+      }
+
+      function renderAt(t) {
+        // digits
+        groups.forEach((g, gi) => {
+          g.position.y = layout[gi].y + digitOffset(gi, t);
+          g.rotation.y = gi < 2 ? Math.sin(t * 0.9 + gi) * 0.03 * Math.exp(-Math.max(0, t - 7) * 0.6) : g.rotation.y;
+        });
+        groups[2].rotation.y = groups[0].rotation.y;
+        groups[3].rotation.y = groups[1].rotation.y;
+        // hoist chains
+        attach.forEach((a, i) => {
+          const g = groups[a.g];
+          const top = new THREE.Vector3(layout[a.g].x + a.x, beamY - 0.3, 0);
+          const yTop = a.g === 1 ? 0.93 : (a.x < 0.3 ? 0.83 : 0.94);
+          const bottom = new THREE.Vector3(layout[a.g].x + a.x, g.position.y + yTop, 0);
+          layChain(hangChains[i], top, bottom, maxLinks);
+          hoists[i].rotation.y = Math.sin(t * 0.7 + i) * 0.02;
+        });
+        lowAttach.forEach((a, i) => {
+          const p = groups[a.from], c = groups[a.g];
+          const top = new THREE.Vector3(layout[a.from].x + a.x, p.position.y + 0.04, 0);
+          const yb = a.g === 3 ? 0.96 : 0.92;
+          layChain(lowChains[i], top, new THREE.Vector3(layout[a.g].x + a.x, c.position.y + yb, 0), 20);
+        });
+        // lights come up in the wide shot
+        const li = smooth((t - 8.2) / 3.2);
+        spots.forEach((s, i) => (s.intensity = 24 * smooth((t - 8.2 - i * 0.35) / 2.2)));
+        coneMat.uniforms.uI.value = li;
+        renderer.toneMappingExposure = 0.95 + 0.25 * li;
+        scene.environmentIntensity = 0.45 + 0.25 * li;
+        applyCamera(t);
+        renderer.render(scene, camera);
+      }
+
+      window.__hf = window.__hf || {};
+      window.__hf.buildReady = window.__hf.buildReady || {};
+      window.__hf.buildReady.stage = renderer.compileAsync(scene, camera);
+      window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
+      renderAt(0);
+    </script>
+  </body>
+</html>
